@@ -1,0 +1,123 @@
+"""骨格（4声の和音列）に対する声部書法チェック。
+
+規則は「正しさ」ではなく「スタイルごとの制約」として扱う。
+STYLES で規則ごとの重さ（error / warning / info / off）を切り替える。
+"""
+from dataclasses import dataclass
+from music21 import key as m21key
+from .model import ChordEvent, VOICES
+
+# 規則ごとの重さ。新しいスタイルはここに足す。
+STYLES = {
+    # 芸大和声・バッハのコラール相当
+    "bach": {
+        "parallel_8ve": "error", "parallel_5th": "error",
+        "contrary_perfect": "info", "hidden_outer": "warning", "crossing": "error",
+        "spacing": "warning", "range": "warning",
+        "leading_tone": "warning", "seventh": "warning",
+    },
+    # ミニマル／ポップス系のパッド：平行は様式として許容し、記録だけ残す
+    "minimal": {
+        "parallel_8ve": "info", "parallel_5th": "info",
+        "contrary_perfect": "off", "hidden_outer": "off", "crossing": "warning",
+        "spacing": "info", "range": "warning",
+        "leading_tone": "off", "seventh": "info",
+    },
+}
+
+# 声域（MIDI番号）。合唱の一般的な範囲。
+RANGES = {"S": (60, 79), "A": (55, 74), "T": (48, 67), "B": (40, 62)}
+
+
+@dataclass
+class Problem:
+    severity: str
+    rule: str
+    where: str
+    message: str
+
+    def __str__(self):
+        icon = {"error": "✖", "warning": "▲", "info": "·"}[self.severity]
+        return f"{icon} {self.severity:<7} [{self.rule}] {self.where}: {self.message}"
+
+
+def _label(i, ev):
+    return f"#{i + 1} {ev.figure}"
+
+
+def check(events: list[ChordEvent], k: m21key.Key, style="bach", loop=False) -> list[Problem]:
+    sev = STYLES[style]
+    out: list[Problem] = []
+
+    def add(rule, where, msg):
+        if sev[rule] != "off":
+            out.append(Problem(sev[rule], rule, where, msg))
+
+    # 単一の和音に対するチェック
+    for i, ev in enumerate(events):
+        ps = [p.midi for p in ev.pitches()]
+        where = _label(i, ev)
+        for lo in range(3):
+            if ps[lo] > ps[lo + 1]:
+                add("crossing", where, f"{VOICES[lo]} が {VOICES[lo + 1]} より上にある")
+        if ps[3] - ps[2] > 12:
+            add("spacing", where, "S–A が1オクターブを超える")
+        if ps[2] - ps[1] > 12:
+            add("spacing", where, "A–T が1オクターブを超える")
+        for v, m in zip(VOICES, ps):
+            lo, hi = RANGES[v]
+            if not lo <= m <= hi:
+                add("range", where, f"{v} が声域外")
+
+    # 連結に対するチェック
+    pairs = list(zip(events, events[1:]))
+    if loop and len(events) > 1:
+        pairs.append((events[-1], events[0]))
+    leading_pc = k.getLeadingTone().pitchClass
+    tonic_pc = k.tonic.pitchClass
+
+    for j, (a, b) in enumerate(pairs):
+        pa = [p.midi for p in a.pitches()]
+        pb = [p.midi for p in b.pitches()]
+        where = f"{_label(j, a)} → {b.figure}" + ("（ループの継ぎ目）" if j == len(events) - 1 else "")
+
+        for lo in range(4):
+            for hi in range(lo + 1, 4):
+                ia, ib = (pa[hi] - pa[lo]) % 12, (pb[hi] - pb[lo]) % 12
+                dlo, dhi = pb[lo] - pa[lo], pb[hi] - pa[hi]
+                if dlo == 0 or dhi == 0 or ia != ib or ia not in (0, 7):
+                    continue
+                pair = f"{VOICES[lo]}–{VOICES[hi]}"
+                name = "8度（1度）" if ia == 0 else "5度"
+                if dlo * dhi > 0:   # 同方向 = 連続
+                    add("parallel_8ve" if ia == 0 else "parallel_5th", where, f"{pair} 連続{name}")
+                else:               # 反行 = 反行による連続
+                    add("contrary_perfect", where, f"{pair} 反行による連続{name}")
+
+        # 外声の並達：同方向に完全協和音程へ入り、ソプラノが跳躍
+        db, ds = pb[0] - pa[0], pb[3] - pa[3]
+        ib = (pb[3] - pb[0]) % 12
+        ia = (pa[3] - pa[0]) % 12
+        if db * ds > 0 and ib in (0, 7) and ia != ib and abs(ds) > 2:
+            add("hidden_outer", where, "外声の並達（ソプラノが跳躍して完全協和音程へ）")
+
+        # 導音・第7音の解決（属和音 → 主和音系）
+        ra, rb = a.roman(k), b.roman(k)
+        if ra.scaleDegree == 5 and rb.scaleDegree in (1, 6):
+            for v in range(4):
+                if pa[v] % 12 == leading_pc and pb[v] % 12 != tonic_pc:
+                    if v == 3:
+                        add("leading_tone", where, "ソプラノの導音が主音に解決しない")
+            if ra.seventh is not None:
+                sev_pc = ra.seventh.pitchClass
+                for v in range(4):
+                    if pa[v] % 12 == sev_pc and not (-2 <= pb[v] - pa[v] <= -1):
+                        add("seventh", where, f"{VOICES[v]} の第7音が2度下行で解決しない")
+    return out
+
+
+def report(problems: list[Problem]) -> str:
+    if not problems:
+        return "✓ 問題なし"
+    order = {"error": 0, "warning": 1, "info": 2}
+    return "\n".join(str(p) for p in sorted(problems, key=lambda p: order[p.severity]))
