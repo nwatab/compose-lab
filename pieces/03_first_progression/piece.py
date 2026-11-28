@@ -2,7 +2,7 @@
 
 前半は V で止め（半終止）、後半は I で終える（全終止）。
 """
-from lib.realize import pattern_score, satb_grand
+from lib.realize import concat_scores, pattern_score, satb_grand
 
 KEY = "C"
 STYLE = "bach"
@@ -24,7 +24,18 @@ TEXTURES = {
 }
 
 
-def realize(events, k):
-    if TEXTURE:
-        return pattern_score(events, k, bpm=72, **TEXTURES[TEXTURE])
+# 変奏曲：同じ2小節を、伴奏の型を変えながら続ける（静 → 動）
+# python build.py pieces/03_first_progression --texture variations
+SEQUENCE = [None, "arp", "alberti", "chords"]   # None = 4声（主題）
+
+
+def _one(events, k, texture):
+    if texture:
+        return pattern_score(events, k, bpm=72, **TEXTURES[texture])
     return satb_grand(events, k, bpm=72)
+
+
+def realize(events, k):
+    if TEXTURE == "variations":
+        return concat_scores([_one(events, k, t) for t in SEQUENCE])
+    return _one(events, k, TEXTURE)

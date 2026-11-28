@@ -184,3 +184,34 @@ def pattern_score(events: list[ChordEvent], k, lh="R 5 3 5", sub=0.25, rh="melod
     score = stream.Score([rhp, lhp])
     score.insert(0, layout.StaffGroup([rhp, lhp], symbol="brace", barTogether=True))
     return score
+
+
+def concat_scores(scores: list[stream.Score]) -> stream.Score:
+    """2段のスコアを順につなげる（変奏曲など）。2つ目以降の音部記号・調号・拍子・テンポは省く。"""
+    import copy
+    from music21 import clef, key as m21key, layout
+
+    out = [stream.Part(), stream.Part()]
+    num = 1
+    for si, sc in enumerate(scores):
+        sc = sc.makeNotation(inPlace=False)
+        parts = list(sc.parts)
+        n_measures = len(parts[0].getElementsByClass(stream.Measure))
+        for pi in range(2):
+            ms = list(parts[pi].getElementsByClass(stream.Measure))
+            if si == 0:
+                for el in parts[pi].getElementsByClass(instrument.Instrument):
+                    out[pi].insert(0, copy.deepcopy(el))
+            for mi, m in enumerate(ms):
+                m = copy.deepcopy(m)
+                m.number = num + mi
+                if si > 0 and mi == 0:
+                    for cls in (clef.Clef, m21key.KeySignature, m21meter.TimeSignature,
+                                m21tempo.MetronomeMark, instrument.Instrument):
+                        for el in list(m.recurse().getElementsByClass(cls)):
+                            el.activeSite.remove(el)
+                out[pi].append(m)
+        num += n_measures
+    score = stream.Score(out)
+    score.insert(0, layout.StaffGroup(out, symbol="brace", barTogether=True))
+    return score
