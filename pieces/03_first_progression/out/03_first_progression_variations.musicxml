@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="Pdb46f8a285184cab179c4a5016e36cad">
+    <score-part id="P501e970e80a17749bdd5c1043276464e">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I25ea74b16173210273c1d30f227401ca">
+      <score-instrument id="I2fab66c803c140c4aaa5e419ba832b76">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I25ea74b16173210273c1d30f227401ca">
+      <midi-instrument id="I2fab66c803c140c4aaa5e419ba832b76">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P92f48b650cde7ba6546404d8ad38bde1">
+    <score-part id="P6826275b8844d0899e87e5dfc330e35e">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I119983d1d1c7f8333322ca3a32d66e69">
+      <score-instrument id="Ie4e297b8daffa649a0b9f69d362e8274">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I119983d1d1c7f8333322ca3a32d66e69">
+      <midi-instrument id="Ie4e297b8daffa649a0b9f69d362e8274">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pdb46f8a285184cab179c4a5016e36cad">
+  <part id="P501e970e80a17749bdd5c1043276464e">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -830,7 +830,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P92f48b650cde7ba6546404d8ad38bde1">
+  <part id="P6826275b8844d0899e87e5dfc330e35e">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

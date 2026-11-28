@@ -71,5 +71,5 @@ def realize(events, k):
         sc = concat_scores([_one(events, k, t) for t in SEQUENCE] + [_coda(events, k)])
         last = 2 * len(SEQUENCE)                   # 最後の変奏の2小節目
         sc = _final_cadence(sc, last, events[-2])  # ダン（V）→ ダーン（I）
-        return add_ritardando(sc, last, 72, 52, final_bpm=44)   # rit. → じゃ〜ん
+        return add_ritardando(sc, last, 72, 64, final_bpm=60)   # 軽い rit. → じゃ〜ん（V をのばすので控えめに）
     return _one(events, k, TEXTURE)
