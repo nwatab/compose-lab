@@ -241,3 +241,26 @@ def add_ritardando(score: stream.Score, start_measure: int, bpm_from: float, bpm
         mm.style.hideObjectOnPrint = True
         nxt.insert(0, mm)
     return score
+
+
+def full_beams(score: stream.Score) -> stream.Score:
+    """16分音符4つの組を、途中で切れない二重の連桁（== ==ではなく ====）でつなぐ。音は変わらない。"""
+    from music21 import beam
+    for part in score.parts:
+        for m in part.getElementsByClass(stream.Measure):
+            containers = list(m.voices) or [m]
+            for c in containers:
+                notes = [n for n in c.notesAndRests]
+                groups: dict[int, list] = {}
+                for n in notes:
+                    groups.setdefault(int(n.offset), []).append(n)
+                for g in groups.values():
+                    if len(g) == 4 and all(n.isNote or n.isChord for n in g) and \
+                            all(n.quarterLength == 0.25 for n in g):
+                        for i, n in enumerate(g):
+                            t = "start" if i == 0 else "stop" if i == 3 else "continue"
+                            n.beams = beam.Beams()
+                            n.beams.append(t)
+                            n.beams.append(t)
+        part.streamStatus.beams = True
+    return score
