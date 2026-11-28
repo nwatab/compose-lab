@@ -35,3 +35,24 @@ def satb_score(events: list[ChordEvent], k, ts="4/4", bpm=72) -> stream.Score:
                 n.addLyric(ev.figure)  # バスの下に度数を表示
             p.append(n)
     return stream.Score(parts)
+
+
+def piano_score(events: list[ChordEvent], k, ts="4/4", bpm=72) -> stream.Score:
+    """骨格をピアノで鳴らす。右手 = S A、左手 = T B（大譜表）。"""
+    from music21 import chord, clef, layout
+
+    rh = new_part("Piano", 0, instrument.Piano, ts, bpm)
+    lh = new_part("Piano", 0, instrument.Piano, ts)
+    rh.insert(0, clef.TrebleClef())
+    lh.insert(0, clef.BassClef())
+    for p in (rh, lh):
+        p.insert(0, k)
+    for ev in events:
+        b, t, a, s = ev.pitches()
+        rh.append(chord.Chord([a, s], quarterLength=ev.beats))
+        c = chord.Chord([b, t], quarterLength=ev.beats)
+        c.addLyric(ev.figure)
+        lh.append(c)
+    score = stream.Score([rh, lh])
+    score.insert(0, layout.StaffGroup([rh, lh], symbol="brace", barTogether=True))
+    return score

@@ -22,57 +22,38 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P82949f1006ba89c3a32cb0c032f5bd3f">
-      <part-name>Soprano</part-name>
-      <part-abbreviation>S</part-abbreviation>
-      <score-instrument id="Ibfb0a1685095e85d0e5ebc591237ccd8">
-        <instrument-name>Soprano</instrument-name>
-        <instrument-abbreviation>S</instrument-abbreviation>
+    <part-group number="1" type="start">
+      <group-symbol>brace</group-symbol>
+      <group-barline>yes</group-barline>
+    </part-group>
+    <score-part id="Pff24958cfaafec549064ae7b24cec7f3">
+      <part-name>Piano</part-name>
+      <part-abbreviation>Pno</part-abbreviation>
+      <score-instrument id="I2034c5bde12be36b7d18f3cd7ed858e1">
+        <instrument-name>Piano</instrument-name>
+        <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ibfb0a1685095e85d0e5ebc591237ccd8">
+      <midi-instrument id="I2034c5bde12be36b7d18f3cd7ed858e1">
         <midi-channel>1</midi-channel>
-        <midi-program>53</midi-program>
+        <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P353fe68c57392bb40f5df2c834a3b5be">
-      <part-name>Alto</part-name>
-      <part-abbreviation>A</part-abbreviation>
-      <score-instrument id="I59b600085971928c0e165e0c32b0c183">
-        <instrument-name>Alto</instrument-name>
-        <instrument-abbreviation>A</instrument-abbreviation>
+    <score-part id="P63cbc6f2bec2c9048a26b13912cbf15a">
+      <part-name>Piano</part-name>
+      <part-abbreviation>Pno</part-abbreviation>
+      <score-instrument id="I94815f8d03620e261aec23e77b4534ce">
+        <instrument-name>Piano</instrument-name>
+        <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I59b600085971928c0e165e0c32b0c183">
+      <midi-instrument id="I94815f8d03620e261aec23e77b4534ce">
         <midi-channel>2</midi-channel>
-        <midi-program>53</midi-program>
+        <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Pa7b92d5f2f28649f00696774cb665da0">
-      <part-name>Tenor</part-name>
-      <part-abbreviation>T</part-abbreviation>
-      <score-instrument id="I7ebcdaa217616c480d390198f9c6aca8">
-        <instrument-name>Tenor</instrument-name>
-        <instrument-abbreviation>T</instrument-abbreviation>
-      </score-instrument>
-      <midi-instrument id="I7ebcdaa217616c480d390198f9c6aca8">
-        <midi-channel>3</midi-channel>
-        <midi-program>53</midi-program>
-      </midi-instrument>
-    </score-part>
-    <score-part id="P194dffb5995e4652e2aaf8832c409407">
-      <part-name>Bass</part-name>
-      <part-abbreviation>B</part-abbreviation>
-      <score-instrument id="I36845c0b7fec95efa55ffb405c659109">
-        <instrument-name>Bass</instrument-name>
-        <instrument-abbreviation>B</instrument-abbreviation>
-      </score-instrument>
-      <midi-instrument id="I36845c0b7fec95efa55ffb405c659109">
-        <midi-channel>4</midi-channel>
-        <midi-program>53</midi-program>
-      </midi-instrument>
-    </score-part>
+    <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P82949f1006ba89c3a32cb0c032f5bd3f">
+  <part id="Pff24958cfaafec549064ae7b24cec7f3">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -101,13 +82,14 @@
       </direction>
       <note>
         <pitch>
-          <step>C</step>
-          <octave>5</octave>
+          <step>G</step>
+          <octave>4</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
       </note>
       <note>
+        <chord />
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -117,6 +99,15 @@
       </note>
       <note>
         <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <chord />
+        <pitch>
           <step>C</step>
           <octave>5</octave>
         </pitch>
@@ -124,6 +115,32 @@
         <type>quarter</type>
       </note>
       <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <chord />
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -136,13 +153,14 @@
     <measure implicit="no" number="2">
       <note>
         <pitch>
-          <step>C</step>
-          <octave>5</octave>
+          <step>G</step>
+          <octave>4</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
       </note>
       <note>
+        <chord />
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -151,6 +169,32 @@
         <type>quarter</type>
       </note>
       <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <chord />
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -159,6 +203,15 @@
         <type>quarter</type>
       </note>
       <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <chord />
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -172,189 +225,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P353fe68c57392bb40f5df2c834a3b5be">
-    <!--========================= Measure 1 ==========================-->
-    <measure implicit="no" number="1">
-      <attributes>
-        <divisions>10080</divisions>
-        <key>
-          <fifths>0</fifths>
-          <mode>major</mode>
-        </key>
-        <time>
-          <beats>4</beats>
-          <beat-type>4</beat-type>
-        </time>
-        <clef>
-          <sign>G</sign>
-          <line>2</line>
-        </clef>
-      </attributes>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-    </measure>
-    <!--========================= Measure 2 ==========================-->
-    <measure implicit="no" number="2">
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <barline location="right">
-        <bar-style>light-heavy</bar-style>
-      </barline>
-    </measure>
-  </part>
-  <!--=========================== Part 3 ===========================-->
-  <part id="Pa7b92d5f2f28649f00696774cb665da0">
-    <!--========================= Measure 1 ==========================-->
-    <measure implicit="no" number="1">
-      <attributes>
-        <divisions>10080</divisions>
-        <key>
-          <fifths>0</fifths>
-          <mode>major</mode>
-        </key>
-        <time>
-          <beats>4</beats>
-          <beat-type>4</beat-type>
-        </time>
-        <clef>
-          <sign>G</sign>
-          <line>2</line>
-        </clef>
-      </attributes>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-    </measure>
-    <!--========================= Measure 2 ==========================-->
-    <measure implicit="no" number="2">
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
-      </note>
-      <barline location="right">
-        <bar-style>light-heavy</bar-style>
-      </barline>
-    </measure>
-  </part>
-  <!--=========================== Part 4 ===========================-->
-  <part id="P194dffb5995e4652e2aaf8832c409407">
+  <part id="P63cbc6f2bec2c9048a26b13912cbf15a">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -385,16 +256,13 @@
         </lyric>
       </note>
       <note>
+        <chord />
         <pitch>
-          <step>F</step>
-          <octave>3</octave>
+          <step>E</step>
+          <octave>4</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
-        <lyric name="1" number="1">
-          <syllabic>single</syllabic>
-          <text>IV</text>
-        </lyric>
       </note>
       <note>
         <pitch>
@@ -407,6 +275,36 @@
           <syllabic>single</syllabic>
           <text>IV</text>
         </lyric>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>F</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+        <lyric name="1" number="1">
+          <syllabic>single</syllabic>
+          <text>IV</text>
+        </lyric>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
@@ -419,6 +317,15 @@
           <syllabic>single</syllabic>
           <text>V</text>
         </lyric>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
     </measure>
     <!--========================= Measure 2 ==========================-->
@@ -436,6 +343,15 @@
         </lyric>
       </note>
       <note>
+        <chord />
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
         <pitch>
           <step>F</step>
           <octave>3</octave>
@@ -446,6 +362,15 @@
           <syllabic>single</syllabic>
           <text>IV</text>
         </lyric>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
@@ -460,6 +385,15 @@
         </lyric>
       </note>
       <note>
+        <chord />
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
         <pitch>
           <step>C</step>
           <octave>3</octave>
@@ -470,6 +404,15 @@
           <syllabic>single</syllabic>
           <text>I</text>
         </lyric>
+      </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
