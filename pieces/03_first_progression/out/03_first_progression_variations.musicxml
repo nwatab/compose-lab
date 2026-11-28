@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P922344564f6fd3d3b900cc85e4ab142d">
+    <score-part id="P1e69832cf348cd1f536c242efe1c1a86">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I872afdf9b6e34f76e3302393a8232d99">
+      <score-instrument id="I4188b0e07094e7ffd8311329190baa03">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I872afdf9b6e34f76e3302393a8232d99">
+      <midi-instrument id="I4188b0e07094e7ffd8311329190baa03">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Pecbb9361199e00bfb44e356cf92cb787">
+    <score-part id="Pbee15574adcdbe5a1f78366616965131">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I629047806fb522f4134438191b3393a1">
+      <score-instrument id="Ib1521e859666a9ce5af2380bd4d250bd">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I629047806fb522f4134438191b3393a1">
+      <midi-instrument id="Ib1521e859666a9ce5af2380bd4d250bd">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P922344564f6fd3d3b900cc85e4ab142d">
+  <part id="P1e69832cf348cd1f536c242efe1c1a86">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -787,10 +787,30 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
-        <rest />
+      <note dynamics="111.11">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
         <duration>10080</duration>
+        <tie type="start" />
         <type>quarter</type>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+      <note dynamics="111.11">
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>10080</duration>
+        <tie type="start" />
+        <type>quarter</type>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -800,37 +820,37 @@
     <measure implicit="no" number="9">
       <note>
         <pitch>
-          <step>C</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>40320</duration>
-        <voice>1</voice>
-        <type>whole</type>
-        <stem>up</stem>
-        <notations>
-          <fermata type="inverted" />
-        </notations>
-      </note>
-      <backup>
-        <duration>40320</duration>
-      </backup>
-      <note>
-        <pitch>
           <step>E</step>
           <octave>4</octave>
         </pitch>
         <duration>40320</duration>
-        <voice>2</voice>
+        <tie type="stop" />
         <type>whole</type>
-        <stem>down</stem>
         <notations>
           <fermata type="inverted" />
+          <tied type="stop" />
         </notations>
       </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>40320</duration>
+        <tie type="stop" />
+        <type>whole</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+      </barline>
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="Pecbb9361199e00bfb44e356cf92cb787">
+  <part id="Pbee15574adcdbe5a1f78366616965131">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -2012,10 +2032,34 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
-        <rest />
+      <note dynamics="111.11">
+        <pitch>
+          <step>C</step>
+          <octave>3</octave>
+        </pitch>
         <duration>10080</duration>
+        <tie type="start" />
         <type>quarter</type>
+        <notations>
+          <tied type="start" />
+        </notations>
+        <lyric name="1" number="1">
+          <syllabic>single</syllabic>
+          <text>I</text>
+        </lyric>
+      </note>
+      <note dynamics="111.11">
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <tie type="start" />
+        <type>quarter</type>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -2026,36 +2070,32 @@
       <note>
         <pitch>
           <step>C</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>40320</duration>
-        <voice>1</voice>
-        <type>whole</type>
-        <stem>up</stem>
-        <notations>
-          <fermata type="inverted" />
-        </notations>
-      </note>
-      <backup>
-        <duration>40320</duration>
-      </backup>
-      <note>
-        <pitch>
-          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>40320</duration>
-        <voice>2</voice>
+        <tie type="stop" />
         <type>whole</type>
-        <stem>down</stem>
         <notations>
           <fermata type="inverted" />
+          <tied type="stop" />
         </notations>
-        <lyric name="1" number="1">
-          <syllabic>single</syllabic>
-          <text>I</text>
-        </lyric>
       </note>
+      <note>
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>40320</duration>
+        <tie type="stop" />
+        <type>whole</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+      </barline>
     </measure>
   </part>
 </score-partwise>

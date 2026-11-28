@@ -2,7 +2,7 @@
 
 前半は V で止め（半終止）、後半は I で終える（全終止）。
 """
-from lib.realize import add_ritardando, concat_scores, pattern_score, satb_grand
+from lib.realize import add_ritardando, concat_scores, pattern_score, piano_score, satb_grand
 
 KEY = "C"
 STYLE = "bach"
@@ -40,31 +40,39 @@ def _coda(events, k):
     from music21 import expressions
     from lib.model import ChordEvent
     last = events[-1]
-    sc = satb_grand([ChordEvent(last.figure, 4, last.voicing)], k, bpm=72)
+    sc = piano_score([ChordEvent(last.figure, 4, last.voicing)], k, bpm=72)
     for n in sc.recurse().notes:
         n.expressions.append(expressions.Fermata())
     return sc
 
 
-def _final_cadence(sc, measure, v_event):
+def _final_cadence(sc, measure, v_event, i_event):
     """古典派の定番の終わり：最後の小節の3拍目からは刻みをやめ、V を1回「ダン」と打つ（1拍）。
-    4拍目は休符にして、次の小節の I（ダーン）へ。
-
-    そのまま次の小節の I（じゃ〜ん）へ。骨格の4拍目の I は、強拍の I に吸収される形になる。
+    4拍目で I を打ち、タイで次の小節の I（フェルマータ）までつないで1音にする（ダン・ダーーン）。
     """
-    from music21 import chord, note
-    b, t, a, s_ = v_event.pitches()
-    for part, notes in zip(sc.parts, ([t, a, s_], [b.transpose(-12), b])):
+    from music21 import chord, tie
+    vb, vt, va, vs = v_event.pitches()
+    ib, it, ia, is_ = i_event.pitches()
+    hands = (([vt, va, vs], [ia, is_]), ([vb.transpose(-12), vb], [ib, it]))
+    for part, (v_notes, i_notes) in zip(sc.parts, hands):
         m = part.measure(measure)
         for n in list(m.recurse().notesAndRests):
             if n.getOffsetInHierarchy(m) >= 2:
                 n.activeSite.remove(n)
-        c = chord.Chord(notes, quarterLength=1)
-        c.volume.velocity = 100
+        v = chord.Chord(v_notes, quarterLength=1)
+        v.volume.velocity = 100
+        i = chord.Chord(i_notes, quarterLength=1)
+        i.volume.velocity = 100
+        i.tie = tie.Tie("start")
         if part is sc.parts[1]:
-            c.addLyric(v_event.figure)
-        m.insert(2, c)
-        m.insert(3, note.Rest(quarterLength=1))
+            v.addLyric(v_event.figure)
+            i.addLyric(i_event.figure)
+        m.insert(2, v)
+        m.insert(3, i)
+        # 次の小節（コーダ）の I をタイの終わりにする
+        for c in part.measure(measure + 1).recurse().getElementsByClass(chord.Chord):
+            c.tie = tie.Tie("stop")
+            c.lyrics = []
     return sc
 
 
@@ -74,5 +82,5 @@ def realize(events, k):
         last = 2 * len(SEQUENCE)                   # 最後の変奏の2小節目
         # ダン（V）→ ダーン（I）。rit. は付けない（V をのばすだけで十分減速して聞こえるため）
         # 付けたくなったら：sc = add_ritardando(sc, last, 72, 64, final_bpm=60)
-        return _final_cadence(sc, last, events[-2])
+        return _final_cadence(sc, last, events[-2], events[-1])
     return _one(events, k, TEXTURE)
