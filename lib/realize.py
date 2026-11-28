@@ -138,14 +138,19 @@ def _pattern_pitch(token: str, ev: ChordEvent, k):
 
 
 def pattern_score(events: list[ChordEvent], k, lh="R 5 3 5", sub=0.25, rh="melody",
-                  ts="4/4", bpm=72) -> stream.Score:
+                  ts="4/4", bpm=72, rh_vel=92, lh_vel=66) -> stream.Score:
     """伴奏の型でピアノを鳴らす（2段）。
 
     lh : 左手の型。"R 5 3 5" のような記号の並びを、sub（拍）刻みで和音の長さいっぱい繰り返す。
          "octave" なら根音のオクターブをのばす
     rh : "melody" = ソプラノの音をのばす、"chords" = T A S の和音を8分音符で打つ
+    rh_vel / lh_vel : 打鍵の強さ（MIDIベロシティ 1〜127）。旋律を前に出し、伴奏を下げる
     """
-    from music21 import chord, clef, layout
+    from music21 import chord, clef, dynamics, layout
+
+    def vel(x, v):
+        x.volume.velocity = v
+        return x
 
     rhp = new_part("Piano", 0, instrument.Piano, ts, bpm)
     lhp = new_part("Piano", 0, instrument.Piano, ts)
@@ -157,10 +162,10 @@ def pattern_score(events: list[ChordEvent], k, lh="R 5 3 5", sub=0.25, rh="melod
     for ev in events:
         b, t, a, s = ev.pitches()
         if rh == "melody":
-            rhp.append(note.Note(s, quarterLength=ev.beats))
+            rhp.append(vel(note.Note(s, quarterLength=ev.beats), rh_vel))
         else:
             for _ in range(int(ev.beats / 0.5)):
-                rhp.append(chord.Chord([t, a, s], quarterLength=0.5))
+                rhp.append(vel(chord.Chord([t, a, s], quarterLength=0.5), rh_vel))
 
         if lh == "octave":
             r = _pattern_pitch("R", ev, k)
@@ -172,8 +177,10 @@ def pattern_score(events: list[ChordEvent], k, lh="R 5 3 5", sub=0.25, rh="melod
                      for i in range(n)]
         notes[0].addLyric(ev.figure)
         for x in notes:
-            lhp.append(x)
+            lhp.append(vel(x, lh_vel))
 
+    rhp.insert(0, dynamics.Dynamic("mf"))
+    lhp.insert(0, dynamics.Dynamic("p"))
     score = stream.Score([rhp, lhp])
     score.insert(0, layout.StaffGroup([rhp, lhp], symbol="brace", barTogether=True))
     return score

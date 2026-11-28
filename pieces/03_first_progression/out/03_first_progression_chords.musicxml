@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P45151abf03c43e157a1da731e34ddcb3">
+    <score-part id="Pf72557e0a141ec515b150b41a3f6c5a9">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I59cf8d5c7873de2a5767006383471de2">
+      <score-instrument id="I2abc6d8d931dca72df3ba16a47c394e3">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I59cf8d5c7873de2a5767006383471de2">
+      <midi-instrument id="I2abc6d8d931dca72df3ba16a47c394e3">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P3782cf62478b4442fd78de721227aa4b">
+    <score-part id="P04b15a08ae9deb31b0f0a1680ff5fb0e">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I643119bcfaeacf8e31ea5c3aa9024db0">
+      <score-instrument id="I4162ce2f07d7de9fcd8327b1963287b1">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I643119bcfaeacf8e31ea5c3aa9024db0">
+      <midi-instrument id="I4162ce2f07d7de9fcd8327b1963287b1">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P45151abf03c43e157a1da731e34ddcb3">
+  <part id="Pf72557e0a141ec515b150b41a3f6c5a9">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -80,7 +80,15 @@
         </direction-type>
         <sound tempo="72" />
       </direction>
-      <note>
+      <direction>
+        <direction-type>
+          <dynamics default-x="-36" default-y="-80">
+            <mf />
+          </dynamics>
+        </direction-type>
+        <sound dynamics="69" />
+      </direction>
+      <note dynamics="102.22">
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -90,7 +98,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -99,7 +107,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -108,7 +116,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -118,7 +126,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -127,7 +135,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -136,7 +144,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -146,7 +154,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>A</step>
@@ -155,7 +163,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -164,7 +172,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -174,7 +182,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>A</step>
@@ -183,7 +191,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -192,7 +200,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -202,7 +210,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>A</step>
@@ -211,7 +219,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -220,7 +228,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -230,7 +238,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>A</step>
@@ -239,7 +247,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -248,7 +256,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -258,7 +266,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -267,7 +275,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>B</step>
@@ -276,7 +284,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -286,7 +294,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -295,7 +303,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>B</step>
@@ -307,7 +315,7 @@
     </measure>
     <!--========================= Measure 2 ==========================-->
     <measure implicit="no" number="2">
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -317,7 +325,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -326,7 +334,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -335,7 +343,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -345,7 +353,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -354,7 +362,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -363,7 +371,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -373,7 +381,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>A</step>
@@ -382,7 +390,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -391,7 +399,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -401,7 +409,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>A</step>
@@ -410,7 +418,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -419,7 +427,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -429,7 +437,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -438,7 +446,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>B</step>
@@ -447,7 +455,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -457,7 +465,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -466,7 +474,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>B</step>
@@ -475,7 +483,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -485,7 +493,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -494,7 +502,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -503,7 +511,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -513,7 +521,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>G</step>
@@ -522,7 +530,7 @@
         <duration>5040</duration>
         <type>eighth</type>
       </note>
-      <note>
+      <note dynamics="102.22">
         <chord />
         <pitch>
           <step>C</step>
@@ -537,7 +545,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P3782cf62478b4442fd78de721227aa4b">
+  <part id="P04b15a08ae9deb31b0f0a1680ff5fb0e">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -555,7 +563,15 @@
           <line>4</line>
         </clef>
       </attributes>
-      <note>
+      <direction>
+        <direction-type>
+          <dynamics default-x="-36" default-y="-80">
+            <p />
+          </dynamics>
+        </direction-type>
+        <sound dynamics="44" />
+      </direction>
+      <note dynamics="73.33">
         <pitch>
           <step>C</step>
           <octave>2</octave>
@@ -567,7 +583,7 @@
           <text>I</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>C</step>
@@ -576,7 +592,7 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>F</step>
           <octave>2</octave>
@@ -588,7 +604,7 @@
           <text>IV</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>F</step>
@@ -597,7 +613,7 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>F</step>
           <octave>2</octave>
@@ -609,7 +625,7 @@
           <text>IV</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>F</step>
@@ -618,7 +634,7 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>G</step>
           <octave>2</octave>
@@ -630,7 +646,7 @@
           <text>V</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>G</step>
@@ -642,7 +658,7 @@
     </measure>
     <!--========================= Measure 2 ==========================-->
     <measure implicit="no" number="2">
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>C</step>
           <octave>2</octave>
@@ -654,7 +670,7 @@
           <text>I</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>C</step>
@@ -663,7 +679,7 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>F</step>
           <octave>2</octave>
@@ -675,7 +691,7 @@
           <text>IV</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>F</step>
@@ -684,7 +700,7 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>G</step>
           <octave>2</octave>
@@ -696,7 +712,7 @@
           <text>V</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>G</step>
@@ -705,7 +721,7 @@
         <duration>10080</duration>
         <type>quarter</type>
       </note>
-      <note>
+      <note dynamics="73.33">
         <pitch>
           <step>C</step>
           <octave>2</octave>
@@ -717,7 +733,7 @@
           <text>I</text>
         </lyric>
       </note>
-      <note>
+      <note dynamics="73.33">
         <chord />
         <pitch>
           <step>C</step>
