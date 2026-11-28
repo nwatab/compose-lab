@@ -46,9 +46,30 @@ def _coda(events, k):
     return sc
 
 
+def _final_cadence(sc, measure, v_event):
+    """古典派の定番の終わり：最後の小節の3拍目からは刻みをやめ、V を1回「ダン」と打ってのばす。
+
+    そのまま次の小節の I（じゃ〜ん）へ。骨格の4拍目の I は、強拍の I に吸収される形になる。
+    """
+    from music21 import chord
+    b, t, a, s_ = v_event.pitches()
+    for part, notes in zip(sc.parts, ([t, a, s_], [b.transpose(-12), b])):
+        m = part.measure(measure)
+        for n in list(m.recurse().notesAndRests):
+            if n.getOffsetInHierarchy(m) >= 2:
+                n.activeSite.remove(n)
+        c = chord.Chord(notes, quarterLength=2)
+        c.volume.velocity = 100
+        if part is sc.parts[1]:
+            c.addLyric(v_event.figure)
+        m.insert(2, c)
+    return sc
+
+
 def realize(events, k):
     if TEXTURE == "variations":
         sc = concat_scores([_one(events, k, t) for t in SEQUENCE] + [_coda(events, k)])
         last = 2 * len(SEQUENCE)                   # 最後の変奏の2小節目
+        sc = _final_cadence(sc, last, events[-2])  # ダン（V）→ ダーン（I）
         return add_ritardando(sc, last, 72, 52, final_bpm=44)   # rit. → じゃ〜ん
     return _one(events, k, TEXTURE)
