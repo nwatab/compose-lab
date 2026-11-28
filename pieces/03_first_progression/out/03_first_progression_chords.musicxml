@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="Pf354ef38336f971cae5e298158478127">
+    <score-part id="P772ba4bb0f1a13e4a02819cdb3fb99f6">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I32bc06eadeea708fc700eaea07e1ce9f">
+      <score-instrument id="I4acca3b5a996edc79d6a999761965ccb">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I32bc06eadeea708fc700eaea07e1ce9f">
+      <midi-instrument id="I4acca3b5a996edc79d6a999761965ccb">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Pa7a0e2683b11f3acd26463fb131204c4">
+    <score-part id="P6a5b79f74f1352f069ce55f7a9945019">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Id84a1091fc488cf58acc5a4bfb9f80aa">
+      <score-instrument id="I83928c41d451943cdd8e818c46343086">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Id84a1091fc488cf58acc5a4bfb9f80aa">
+      <midi-instrument id="I83928c41d451943cdd8e818c46343086">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pf354ef38336f971cae5e298158478127">
+  <part id="P772ba4bb0f1a13e4a02819cdb3fb99f6">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -384,7 +384,7 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>F</step>
+          <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
@@ -393,8 +393,8 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>F</step>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
@@ -412,7 +412,7 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>F</step>
+          <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
@@ -421,15 +421,15 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>F</step>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
       </note>
       <note dynamics="102.22">
         <pitch>
-          <step>G</step>
+          <step>B</step>
           <octave>3</octave>
         </pitch>
         <duration>5040</duration>
@@ -440,7 +440,7 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>D</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
@@ -449,15 +449,15 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
+          <step>D</step>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
       </note>
       <note dynamics="102.22">
         <pitch>
-          <step>G</step>
+          <step>B</step>
           <octave>3</octave>
         </pitch>
         <duration>5040</duration>
@@ -468,7 +468,7 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>D</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
@@ -477,16 +477,16 @@
       <note dynamics="102.22">
         <chord />
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
+          <step>D</step>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
       </note>
       <note dynamics="102.22">
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>C</step>
+          <octave>4</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
@@ -513,8 +513,8 @@
       </note>
       <note dynamics="102.22">
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>C</step>
+          <octave>4</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
@@ -545,7 +545,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="Pa7a0e2683b11f3acd26463fb131204c4">
+  <part id="P6a5b79f74f1352f069ce55f7a9945019">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -682,7 +682,7 @@
       <note dynamics="73.33">
         <pitch>
           <step>F</step>
-          <octave>1</octave>
+          <octave>2</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
@@ -695,7 +695,7 @@
         <chord />
         <pitch>
           <step>F</step>
-          <octave>2</octave>
+          <octave>3</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
@@ -703,7 +703,7 @@
       <note dynamics="73.33">
         <pitch>
           <step>G</step>
-          <octave>1</octave>
+          <octave>2</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
@@ -716,7 +716,7 @@
         <chord />
         <pitch>
           <step>G</step>
-          <octave>2</octave>
+          <octave>3</octave>
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>

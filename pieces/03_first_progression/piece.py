@@ -7,7 +7,7 @@ from lib.realize import pattern_score, satb_grand
 KEY = "C"
 STYLE = "bach"
 PROGRESSION = "I IV IV V | I IV V I"
-MELODY = "E F C D | E A B C"   # ミファドレ ミラシド（2026-11-28 自作）
+MELODY = "E F C D | E F D C"   # ミファドレ ミファレド（後半を案Bに。前は ミラシド）
 
 # 聴き比べ用（python build.py pieces/03_first_progression --variant ii）
 VARIANTS = {
