@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P8a00e50ec30be4de0897db9d60c5b4f7">
+    <score-part id="P922344564f6fd3d3b900cc85e4ab142d">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Iae17a81cfb75fca742ed0a8ea4e2bcc9">
+      <score-instrument id="I872afdf9b6e34f76e3302393a8232d99">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Iae17a81cfb75fca742ed0a8ea4e2bcc9">
+      <midi-instrument id="I872afdf9b6e34f76e3302393a8232d99">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P7bc7677aac078cea52747876b2f003b3">
+    <score-part id="Pecbb9361199e00bfb44e356cf92cb787">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I1fce25dd99e4e7f3f683b7e713146e13">
+      <score-instrument id="I629047806fb522f4134438191b3393a1">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I1fce25dd99e4e7f3f683b7e713146e13">
+      <midi-instrument id="I629047806fb522f4134438191b3393a1">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P8a00e50ec30be4de0897db9d60c5b4f7">
+  <part id="P922344564f6fd3d3b900cc85e4ab142d">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -766,8 +766,8 @@
           <step>B</step>
           <octave>3</octave>
         </pitch>
-        <duration>20160</duration>
-        <type>half</type>
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <note dynamics="111.11">
         <chord />
@@ -775,8 +775,8 @@
           <step>G</step>
           <octave>4</octave>
         </pitch>
-        <duration>20160</duration>
-        <type>half</type>
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <note dynamics="111.11">
         <chord />
@@ -784,8 +784,13 @@
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>20160</duration>
-        <type>half</type>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <rest />
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -825,7 +830,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P7bc7677aac078cea52747876b2f003b3">
+  <part id="Pecbb9361199e00bfb44e356cf92cb787">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -1991,8 +1996,8 @@
           <step>G</step>
           <octave>2</octave>
         </pitch>
-        <duration>20160</duration>
-        <type>half</type>
+        <duration>10080</duration>
+        <type>quarter</type>
         <lyric name="1" number="1">
           <syllabic>single</syllabic>
           <text>V</text>
@@ -2004,8 +2009,13 @@
           <step>G</step>
           <octave>3</octave>
         </pitch>
-        <duration>20160</duration>
-        <type>half</type>
+        <duration>10080</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <rest />
+        <duration>10080</duration>
+        <type>quarter</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>

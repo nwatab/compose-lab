@@ -47,22 +47,24 @@ def _coda(events, k):
 
 
 def _final_cadence(sc, measure, v_event):
-    """古典派の定番の終わり：最後の小節の3拍目からは刻みをやめ、V を1回「ダン」と打ってのばす。
+    """古典派の定番の終わり：最後の小節の3拍目からは刻みをやめ、V を1回「ダン」と打つ（1拍）。
+    4拍目は休符にして、次の小節の I（ダーン）へ。
 
     そのまま次の小節の I（じゃ〜ん）へ。骨格の4拍目の I は、強拍の I に吸収される形になる。
     """
-    from music21 import chord
+    from music21 import chord, note
     b, t, a, s_ = v_event.pitches()
     for part, notes in zip(sc.parts, ([t, a, s_], [b.transpose(-12), b])):
         m = part.measure(measure)
         for n in list(m.recurse().notesAndRests):
             if n.getOffsetInHierarchy(m) >= 2:
                 n.activeSite.remove(n)
-        c = chord.Chord(notes, quarterLength=2)
+        c = chord.Chord(notes, quarterLength=1)
         c.volume.velocity = 100
         if part is sc.parts[1]:
             c.addLyric(v_event.figure)
         m.insert(2, c)
+        m.insert(3, note.Rest(quarterLength=1))
     return sc
 
 
