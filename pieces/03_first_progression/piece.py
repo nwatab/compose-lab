@@ -70,6 +70,7 @@ def realize(events, k):
     if TEXTURE == "variations":
         sc = concat_scores([_one(events, k, t) for t in SEQUENCE] + [_coda(events, k)])
         last = 2 * len(SEQUENCE)                   # 最後の変奏の2小節目
-        sc = _final_cadence(sc, last, events[-2])  # ダン（V）→ ダーン（I）
-        return add_ritardando(sc, last, 72, 64, final_bpm=60)   # 軽い rit. → じゃ〜ん（V をのばすので控えめに）
+        # ダン（V）→ ダーン（I）。rit. は付けない（V をのばすだけで十分減速して聞こえるため）
+        # 付けたくなったら：sc = add_ritardando(sc, last, 72, 64, final_bpm=60)
+        return _final_cadence(sc, last, events[-2])
     return _one(events, k, TEXTURE)

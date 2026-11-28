@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P501e970e80a17749bdd5c1043276464e">
+    <score-part id="P8a00e50ec30be4de0897db9d60c5b4f7">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I2fab66c803c140c4aaa5e419ba832b76">
+      <score-instrument id="Iae17a81cfb75fca742ed0a8ea4e2bcc9">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I2fab66c803c140c4aaa5e419ba832b76">
+      <midi-instrument id="Iae17a81cfb75fca742ed0a8ea4e2bcc9">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P6826275b8844d0899e87e5dfc330e35e">
+    <score-part id="P7bc7677aac078cea52747876b2f003b3">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ie4e297b8daffa649a0b9f69d362e8274">
+      <score-instrument id="I1fce25dd99e4e7f3f683b7e713146e13">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ie4e297b8daffa649a0b9f69d362e8274">
+      <midi-instrument id="I1fce25dd99e4e7f3f683b7e713146e13">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P501e970e80a17749bdd5c1043276464e">
+  <part id="P8a00e50ec30be4de0897db9d60c5b4f7">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -649,11 +649,6 @@
     </measure>
     <!--========================= Measure 8 ==========================-->
     <measure implicit="no" number="8">
-      <direction>
-        <direction-type>
-          <words>rit.</words>
-        </direction-type>
-      </direction>
       <note dynamics="102.22">
         <pitch>
           <step>C</step>
@@ -830,7 +825,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P6826275b8844d0899e87e5dfc330e35e">
+  <part id="P7bc7677aac078cea52747876b2f003b3">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
