@@ -27,24 +27,27 @@ def main():
     ap.add_argument("piece")
     ap.add_argument("--style", help="lint のスタイルを上書き (例: bach, minimal)")
     ap.add_argument("--no-render", action="store_true", help="lint だけ実行")
+    ap.add_argument("--variant", help="piece.py の VARIANTS から選んだ進行で書き出す（A/B比較用）")
     a = ap.parse_args()
 
     d = Path(a.piece)
     piece = load(d)
     k = m21key.Key(piece.KEY)
-    rows = getattr(piece, "SKELETON", None) or model.from_progression(
-        piece.PROGRESSION, getattr(piece, "BEATS_PER_BAR", 4))
+    prog = piece.VARIANTS[a.variant] if a.variant else getattr(piece, "PROGRESSION", None)
+    rows = (getattr(piece, "SKELETON", None) if not a.variant else None) or model.from_progression(
+        prog, getattr(piece, "BEATS_PER_BAR", 4))
+    name = d.name + (f"_{a.variant}" if a.variant else "")
     events = model.parse(rows, k)
     style = a.style or getattr(piece, "STYLE", "bach")
 
-    print(f"== {d.name}  key={k}  style={style}")
+    print(f"== {name}  key={k}  style={style}")
     problems = lint.check(events, k, style=style, loop=getattr(piece, "LOOP", False))
     print(lint.report(problems))
 
     if not a.no_render:
         score = piece.realize(events, k)
-        score.insert(0, metadata.Metadata(title=getattr(piece, "TITLE", d.name), composer=""))
-        for f in render(score, d / "out", d.name):
+        score.insert(0, metadata.Metadata(title=getattr(piece, "TITLE", name), composer=""))
+        for f in render(score, d / "out", name):
             print("→", f)
     sys.exit(1 if any(p.severity == "error" for p in problems) else 0)
 

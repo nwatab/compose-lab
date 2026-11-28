@@ -56,3 +56,51 @@ def piano_score(events: list[ChordEvent], k, ts="4/4", bpm=72) -> stream.Score:
     score = stream.Score([rh, lh])
     score.insert(0, layout.StaffGroup([rh, lh], symbol="brace", barTogether=True))
     return score
+
+
+def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0) -> stream.Score:
+    """骨格を2段（大譜表）の4声で書く。符尾の向きで声部を区別する。
+
+    上段：ソプラノ（符尾↑）・アルト（符尾↓）、下段：テノール（↑）・バス（↓）
+    音色は既定でピアノ（program=0）。
+    """
+    from music21 import clef, layout
+
+    lines = {v: stream.Part() for v in "SATB"}
+    for ev in events:
+        b, t, a, s = ev.pitches()
+        for v, p in zip("SATB", (s, a, t, b)):
+            n = note.Note(p, quarterLength=ev.beats)
+            n.stemDirection = "up" if v in "ST" else "down"
+            if v == "B":
+                n.addLyric(ev.figure)
+            lines[v].append(n)
+    for v, p in lines.items():
+        p.insert(0, m21meter.TimeSignature(ts))
+        lines[v] = p.makeMeasures()
+        lines[v].makeTies(inPlace=True)
+
+    staves = []
+    for upper, lower, cl, with_tempo in (("S", "A", clef.TrebleClef(), True), ("T", "B", clef.BassClef(), False)):
+        part = stream.Part()
+        part.insert(0, _inst(instrument.Piano, "Piano", program))
+        mu = lines[upper].getElementsByClass(stream.Measure)
+        ml = lines[lower].getElementsByClass(stream.Measure)
+        for i, (m1, m2) in enumerate(zip(mu, ml)):
+            m = stream.Measure(number=i + 1)
+            if i == 0:
+                m.insert(0, cl)
+                m.insert(0, k)
+                m.insert(0, m21meter.TimeSignature(ts))
+                if with_tempo:
+                    m.insert(0, m21tempo.MetronomeMark(number=bpm))
+            for vid, src in (("1", m1), ("2", m2)):
+                voice = stream.Voice(id=vid)
+                for n in src.notesAndRests:
+                    voice.append(n)
+                m.insert(0, voice)
+            part.append(m)
+        staves.append(part)
+    score = stream.Score(staves)
+    score.insert(0, layout.StaffGroup(staves, symbol="brace", barTogether=True))
+    return score

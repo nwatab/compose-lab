@@ -2,7 +2,7 @@
 
 ハ長調、3小節。I–IV–V–I | vi–ii6–V7 | I
 """
-from lib.realize import satb_score
+from lib.realize import satb_grand
 
 KEY = "C"
 STYLE = "bach"
@@ -23,4 +23,4 @@ SKELETON = [
 
 
 def realize(events, k):
-    return satb_score(events, k, bpm=72)
+    return satb_grand(events, k, bpm=72)
