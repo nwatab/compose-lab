@@ -27,6 +27,7 @@ def main():
     ap.add_argument("piece")
     ap.add_argument("--style", help="lint のスタイルを上書き (例: bach, minimal)")
     ap.add_argument("--no-render", action="store_true", help="lint だけ実行")
+    ap.add_argument("--texture", help="piece.py の TEXTURES から伴奏の型を選ぶ")
     ap.add_argument("--variant", help="piece.py の VARIANTS から選んだ進行で書き出す（A/B比較用）")
     a = ap.parse_args()
 
@@ -36,7 +37,9 @@ def main():
     prog = piece.VARIANTS[a.variant] if a.variant else getattr(piece, "PROGRESSION", None)
     rows = (getattr(piece, "SKELETON", None) if not a.variant else None) or model.from_progression(
         prog, getattr(piece, "BEATS_PER_BAR", 4))
-    name = d.name + (f"_{a.variant}" if a.variant else "")
+    name = d.name + (f"_{a.variant}" if a.variant else "") + (f"_{a.texture}" if a.texture else "")
+    if a.texture:
+        piece.TEXTURE = a.texture
     events = model.parse(rows, k)
     style = a.style or getattr(piece, "STYLE", "bach")
 

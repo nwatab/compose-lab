@@ -104,3 +104,76 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0) -> stre
     score = stream.Score(staves)
     score.insert(0, layout.StaffGroup(staves, symbol="brace", barTogether=True))
     return score
+
+
+_DEG = {"R": "root", "3": "third", "5": "fifth", "7": "seventh"}
+
+
+def _pattern_pitch(token: str, ev: ChordEvent, k):
+    """型の記号（R 3 5 7、' で1オクターブ上）を、その和音の実際の音にする。
+
+    基準はバスの音。R はバスの音以上で最も低い根音、3・5・7 はその R より上で最も低い音。
+    """
+    from music21 import pitch as m21pitch
+    up = token.count("'")
+    deg = token.rstrip("'")
+    rn = ev.roman(k)
+    bass = ev.pitches()[0]
+    root = m21pitch.Pitch(rn.root().name)
+    root.octave = bass.octave
+    while root.midi < bass.midi:
+        root.octave += 1
+    if deg == "R":
+        p = root
+    else:
+        target = getattr(rn, _DEG[deg])
+        if target is None:
+            raise ValueError(f"{ev.figure} には {deg} の音がない")
+        p = m21pitch.Pitch(target.name)
+        p.octave = root.octave
+        while p.midi <= root.midi:
+            p.octave += 1
+    p = p.transpose(12 * up) if up else p
+    return p
+
+
+def pattern_score(events: list[ChordEvent], k, lh="R 5 3 5", sub=0.25, rh="melody",
+                  ts="4/4", bpm=72) -> stream.Score:
+    """伴奏の型でピアノを鳴らす（2段）。
+
+    lh : 左手の型。"R 5 3 5" のような記号の並びを、sub（拍）刻みで和音の長さいっぱい繰り返す。
+         "octave" なら根音のオクターブをのばす
+    rh : "melody" = ソプラノの音をのばす、"chords" = T A S の和音を8分音符で打つ
+    """
+    from music21 import chord, clef, layout
+
+    rhp = new_part("Piano", 0, instrument.Piano, ts, bpm)
+    lhp = new_part("Piano", 0, instrument.Piano, ts)
+    rhp.insert(0, clef.TrebleClef())
+    lhp.insert(0, clef.BassClef())
+    for p in (rhp, lhp):
+        p.insert(0, k)
+
+    for ev in events:
+        b, t, a, s = ev.pitches()
+        if rh == "melody":
+            rhp.append(note.Note(s, quarterLength=ev.beats))
+        else:
+            for _ in range(int(ev.beats / 0.5)):
+                rhp.append(chord.Chord([t, a, s], quarterLength=0.5))
+
+        if lh == "octave":
+            r = _pattern_pitch("R", ev, k)
+            notes = [chord.Chord([r.transpose(-12), r], quarterLength=ev.beats)]
+        else:
+            toks = lh.split()
+            n = int(round(ev.beats / sub))
+            notes = [note.Note(_pattern_pitch(toks[i % len(toks)], ev, k), quarterLength=sub)
+                     for i in range(n)]
+        notes[0].addLyric(ev.figure)
+        for x in notes:
+            lhp.append(x)
+
+    score = stream.Score([rhp, lhp])
+    score.insert(0, layout.StaffGroup([rhp, lhp], symbol="brace", barTogether=True))
+    return score
