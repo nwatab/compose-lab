@@ -126,8 +126,11 @@ def auto_voice(figures, k, pinned=None, soprano=None) -> list[str]:
         else:
             cands = _candidates(rn)
             if soprano[i]:
-                pc = pitch.Pitch(soprano[i]).pitchClass
-                cands = [c for c in cands if c[0][3] % 12 == pc]
+                sp = pitch.Pitch(soprano[i])
+                if any(ch.isdigit() for ch in soprano[i]):   # "B4" のようにオクターブ指定あり
+                    cands = [c for c in cands if c[0][3] == sp.midi]
+                else:
+                    cands = [c for c in cands if c[0][3] % 12 == sp.pitchClass]
             layers.append(cands)
         if not layers[-1]:
             raise ValueError(f"{figures[i]}: 声域内で配置できない")

@@ -51,13 +51,14 @@ def parse_melody(text: str | None, n: int) -> list[str | None] | None:
     """MELODY = "E F F D | E A D C" のような、和音1つにつき1音のソプラノ指定を読む。
 
     "?" はその和音のソプラノを自由（自動）にする。"|" は読みやすさのためだけで無視する。
+    オクターブは省略すると自動。"B4" のように数字を付けると固定する（C4 = 中央のド）。
     """
     if not text:
         return None
     toks = [t for t in text.replace("|", " ").split()]
     if len(toks) != n:
         raise ValueError(f"MELODY の音の数（{len(toks)}）が和音の数（{n}）と合わない")
-    return [None if t == "?" else t.replace("b", "-") if len(t) > 1 else t for t in toks]
+    return [None if t == "?" else t[0] + t[1:].replace("b", "-") for t in toks]
 
 
 def parse(rows, k: m21key.Key, melody: str | None = None) -> list[ChordEvent]:
