@@ -35,7 +35,18 @@ def _one(events, k, texture):
     return satb_grand(events, k, bpm=72)
 
 
+def _coda(events, k):
+    """終わり：最後の I を強拍で打ち直し、全音符＋フェルマータでのばす（じゃ〜ん）。"""
+    from music21 import expressions
+    from lib.model import ChordEvent
+    last = events[-1]
+    sc = satb_grand([ChordEvent(last.figure, 4, last.voicing)], k, bpm=72)
+    for n in sc.recurse().notes:
+        n.expressions.append(expressions.Fermata())
+    return sc
+
+
 def realize(events, k):
     if TEXTURE == "variations":
-        return concat_scores([_one(events, k, t) for t in SEQUENCE])
+        return concat_scores([_one(events, k, t) for t in SEQUENCE] + [_coda(events, k)])
     return _one(events, k, TEXTURE)
