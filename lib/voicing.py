@@ -107,17 +107,28 @@ def _transition(a, b, ra, rb):
     return cost
 
 
-def auto_voice(figures, k, pinned=None) -> list[str]:
-    """figures: 度数の列。pinned: {index: "B T A S"} 固定するボイシング。"""
+def auto_voice(figures, k, pinned=None, soprano=None) -> list[str]:
+    """figures: 度数の列。pinned: {index: "B T A S"} 固定するボイシング。
+    soprano: 和音ごとのソプラノの音名（"E"、"F#" など。None は自由）。オクターブは自動で決める。
+    """
     pinned = pinned or {}
+    soprano = soprano or [None] * len(figures)
     rns = [roman.RomanNumeral(f, k) for f in figures]
+    for i, (rn, sp) in enumerate(zip(rns, soprano)):
+        if sp and pitch.Pitch(sp).pitchClass not in {p.pitchClass for p in rn.pitches}:
+            names = " ".join(p.name for p in rn.pitches)
+            raise ValueError(f"#{i + 1} {figures[i]}: ソプラノの {sp} は構成音ではない（{figures[i]} = {names}）")
     layers = []
     for i, rn in enumerate(rns):
         if i in pinned:
             ps = [pitch.Pitch(n) for n in pinned[i].split()]
             layers.append([(tuple(p.midi for p in ps), 0.0, [p.name for p in ps])])
         else:
-            layers.append(_candidates(rn))
+            cands = _candidates(rn)
+            if soprano[i]:
+                pc = pitch.Pitch(soprano[i]).pitchClass
+                cands = [c for c in cands if c[0][3] % 12 == pc]
+            layers.append(cands)
         if not layers[-1]:
             raise ValueError(f"{figures[i]}: 声域内で配置できない")
 

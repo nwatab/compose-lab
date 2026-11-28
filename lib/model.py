@@ -47,7 +47,20 @@ def from_progression(text: str, beats_per_bar: float = 4) -> list[tuple]:
     return [tuple(r) for r in rows]
 
 
-def parse(rows, k: m21key.Key) -> list[ChordEvent]:
+def parse_melody(text: str | None, n: int) -> list[str | None] | None:
+    """MELODY = "E F F D | E A D C" のような、和音1つにつき1音のソプラノ指定を読む。
+
+    "?" はその和音のソプラノを自由（自動）にする。"|" は読みやすさのためだけで無視する。
+    """
+    if not text:
+        return None
+    toks = [t for t in text.replace("|", " ").split()]
+    if len(toks) != n:
+        raise ValueError(f"MELODY の音の数（{len(toks)}）が和音の数（{n}）と合わない")
+    return [None if t == "?" else t.replace("b", "-") if len(t) > 1 else t for t in toks]
+
+
+def parse(rows, k: m21key.Key, melody: str | None = None) -> list[ChordEvent]:
     """(度数, 拍[, ボイシング]) の列を検証しつつ ChordEvent に変換する。
 
     ボイシングを省いた和音は lib.voicing.auto_voice で自動配置する
@@ -59,7 +72,7 @@ def parse(rows, k: m21key.Key) -> list[ChordEvent]:
 
     rows = [tuple(r) for r in rows]
     pinned = {i: r[2] for i, r in enumerate(rows) if len(r) > 2 and r[2]}
-    voicings = auto_voice([r[0] for r in rows], k, pinned)
+    voicings = auto_voice([r[0] for r in rows], k, pinned, parse_melody(melody, len(rows)))
 
     events = []
     for (figure, beats, *_), voicing in zip(rows, voicings):
