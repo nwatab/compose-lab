@@ -26,14 +26,43 @@ class ChordEvent:
         return roman.RomanNumeral(self.figure, k)
 
 
-def parse(rows, k: m21key.Key) -> list[ChordEvent]:
-    """(figure, beats, voicing) のタプル列を検証しつつ ChordEvent に変換する。
+def from_progression(text: str, beats_per_bar: float = 4) -> list[tuple]:
+    """スマホでも書きやすい書式を (度数, 拍) の列に変換する。
 
+    "I IV V I | vi ii6 V7 - | I"
+    - "|" で小節を区切り、小節内の和音は等分する
+    - "-" は直前の和音をのばす
+    """
+    rows: list[list] = []
+    for bar in text.split("|"):
+        toks = bar.split()
+        if not toks:
+            continue
+        unit = beats_per_bar / len(toks)
+        for t in toks:
+            if t == "-":
+                rows[-1][1] += unit
+            else:
+                rows.append([t, unit])
+    return [tuple(r) for r in rows]
+
+
+def parse(rows, k: m21key.Key) -> list[ChordEvent]:
+    """(度数, 拍[, ボイシング]) の列を検証しつつ ChordEvent に変換する。
+
+    ボイシングを省いた和音は lib.voicing.auto_voice で自動配置する
+    （書いたボイシングは固定したまま、残りだけを埋める）。
     ボイシングの音が度数の構成音に含まれない場合はエラーにする
     （骨格段階では非和声音を置かない、という約束）。
     """
+    from .voicing import auto_voice
+
+    rows = [tuple(r) for r in rows]
+    pinned = {i: r[2] for i, r in enumerate(rows) if len(r) > 2 and r[2]}
+    voicings = auto_voice([r[0] for r in rows], k, pinned)
+
     events = []
-    for figure, beats, voicing in rows:
+    for (figure, beats, *_), voicing in zip(rows, voicings):
         ev = ChordEvent(figure, beats, voicing)
         chord_pcs = {p.pitchClass for p in ev.roman(k).pitches}
         for p in ev.pitches():

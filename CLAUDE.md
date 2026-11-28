@@ -6,7 +6,7 @@ AIに相談しながら作曲するための作業場。曲はPython（music21�
 
 | 層 | どこに書くか | 内容 |
 |---|---|---|
-| 骨格 | `piece.py` の `SKELETON` | 度数・拍・4声ボイシング `"B T A S"` |
+| 骨格 | `piece.py` の `PROGRESSION` または `SKELETON` | 度数（`"I IV V I \| vi ii6 V7 -"`）。`SKELETON` なら拍と4声ボイシング `"B T A S"` も書ける。ボイシングを省いた和音は `lib/voicing.py` が自動配置する |
 | 実現 | `piece.py` の `realize()`（部品は `lib/realize.py`） | 楽器、リズム、パターン、形式（`FORM`） |
 | スタイル | `lib/lint.py` の `STYLES` | どの規則を、どの重さ（error/warning/info/off）で適用するか |
 

@@ -32,7 +32,9 @@ def main():
     d = Path(a.piece)
     piece = load(d)
     k = m21key.Key(piece.KEY)
-    events = model.parse(piece.SKELETON, k)
+    rows = getattr(piece, "SKELETON", None) or model.from_progression(
+        piece.PROGRESSION, getattr(piece, "BEATS_PER_BAR", 4))
+    events = model.parse(rows, k)
     style = a.style or getattr(piece, "STYLE", "bach")
 
     print(f"== {d.name}  key={k}  style={style}")
