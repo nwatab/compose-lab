@@ -2,7 +2,7 @@
 
 前半は V で止め（半終止）、後半は I で終える（全終止）。
 """
-from lib.realize import concat_scores, pattern_score, satb_grand
+from lib.realize import add_ritardando, concat_scores, pattern_score, satb_grand
 
 KEY = "C"
 STYLE = "bach"
@@ -48,5 +48,7 @@ def _coda(events, k):
 
 def realize(events, k):
     if TEXTURE == "variations":
-        return concat_scores([_one(events, k, t) for t in SEQUENCE] + [_coda(events, k)])
+        sc = concat_scores([_one(events, k, t) for t in SEQUENCE] + [_coda(events, k)])
+        last = 2 * len(SEQUENCE)                   # 最後の変奏の2小節目
+        return add_ritardando(sc, last, 72, 52, final_bpm=44)   # rit. → じゃ〜ん
     return _one(events, k, TEXTURE)

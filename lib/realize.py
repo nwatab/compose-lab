@@ -215,3 +215,29 @@ def concat_scores(scores: list[stream.Score]) -> stream.Score:
     score = stream.Score(out)
     score.insert(0, layout.StaffGroup(out, symbol="brace", barTogether=True))
     return score
+
+
+def add_ritardando(score: stream.Score, start_measure: int, bpm_from: float, bpm_to: float,
+                   end_measure: int | None = None, final_bpm: float | None = None):
+    """start_measure から end_measure（含む）まで、拍ごとにテンポを下げる（再生用）。
+
+    譜面には "rit." だけを書き、細かいテンポ表示は隠す。
+    final_bpm を指定すると、次の小節（最後の和音など）をそのテンポで鳴らす。
+    """
+    from music21 import expressions
+    end_measure = end_measure or start_measure
+    top = score.parts[0]
+    measures = [top.measure(n) for n in range(start_measure, end_measure + 1)]
+    beats = [(m, float(b)) for m in measures for b in range(int(m.barDuration.quarterLength))]
+    for i, (m, off) in enumerate(beats):
+        bpm = bpm_from + (bpm_to - bpm_from) * (i + 1) / len(beats)
+        mm = m21tempo.MetronomeMark(number=round(bpm))
+        mm.style.hideObjectOnPrint = True
+        m.insert(off, mm)
+    measures[0].insert(0, expressions.TextExpression("rit."))
+    if final_bpm:
+        nxt = top.measure(end_measure + 1)
+        mm = m21tempo.MetronomeMark(number=final_bpm)
+        mm.style.hideObjectOnPrint = True
+        nxt.insert(0, mm)
+    return score

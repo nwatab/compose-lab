@@ -29,7 +29,14 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     xml = out_dir / f"{name}.musicxml"
     mid = out_dir / f"{name}.mid"
-    score.write("musicxml", fp=str(xml))
+    # 譜面用：再生専用のテンポ変化（hideObjectOnPrint）を取り除く。MIDI には残す
+    import copy
+    from music21 import tempo
+    printable = copy.deepcopy(score)
+    for mm in list(printable.recurse().getElementsByClass(tempo.MetronomeMark)):
+        if mm.style.hideObjectOnPrint:
+            mm.activeSite.remove(mm)
+    printable.write("musicxml", fp=str(xml))
     score.write("midi", fp=str(mid))
     made = [xml, mid]
 
@@ -54,3 +61,4 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
             if mp3.exists():
                 made.append(mp3)
     return made
+
