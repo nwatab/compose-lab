@@ -58,33 +58,65 @@ def piano_score(events: list[ChordEvent], k, ts="4/4", bpm=72) -> stream.Score:
     return score
 
 
-def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=None) -> stream.Score:
+def _respell(p_new, p_ref, ev, k):
+    """装飾で生まれた音の綴り（シャープ／フラット）を、和音と調に合わせる。"""
+    from music21 import pitch as m21pitch
+    names = {q.pitchClass: q.name for q in k.getPitches()[:7]}
+    for q in ev.roman(k).pitches:
+        names[q.pitchClass] = q.name
+    if p_new.pitchClass in names:
+        q = m21pitch.Pitch(names[p_new.pitchClass])
+        q.octave = 4
+        q.octave += (p_new.midi - q.midi) // 12
+        return q
+    return p_new
+
+
+def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=None,
+               figures=None) -> stream.Score:
     """骨格を2段（大譜表）の4声で書く。符尾の向きで声部を区別する。
 
     上段：ソプラノ（符尾↑）・アルト（符尾↓）、下段：テノール（↑）・バス（↓）
     音色は既定でピアノ（program=0）。
     vel = {"S": 90, "T": 90, ...} を渡すと、声部ごとの打鍵の強さを変えられる（旋律を浮かび上がらせる）。
+    figures = {"S": "pass pass ... | ...", "T": ...} を渡すと、拍ごとの装飾（lib/figures.py）を付ける。
+    装飾モードでは、動かない声部で同じ音が続くところはタイでのばす。
     """
     from music21 import clef, layout
 
     from music21 import tie as m21tie
+    from .figures import parse_figures, realize_beat
+
+    figs = {v: parse_figures(figures.get(v), len(events)) if figures else None for v in "SATB"}
     lines = {v: stream.Part() for v in "SATB"}
-    prev_s = None
-    for ev in events:
+    last = {v: None for v in "SATB"}   # 各声部の直前の音（タイでつなぐため）
+    for i, ev in enumerate(events):
         b, t, a, s = ev.pitches()
-        for v, p in zip("SATB", (s, a, t, b)):
-            n = note.Note(p, quarterLength=ev.beats)
-            n.stemDirection = "up" if v in "ST" else "down"
-            if vel and v in vel:
-                n.volume.velocity = vel[v]
-            if v == "B":
-                n.addLyric(ev.figure)
-            if v == "S":
-                if getattr(ev, "s_held", False) and prev_s is not None and prev_s.pitch.midi == p.midi:
-                    prev_s.tie = m21tie.Tie("start" if prev_s.tie is None else "continue")
+        nxt = events[i + 1].pitches() if i + 1 < len(events) else None
+        for v, p, j in zip("SATB", (s, a, t, b), (3, 2, 1, 0)):
+            fig = figs[v][i] if figs[v] else None
+            if fig and fig != "hold":
+                k_rn = ev.roman(k)
+                seq = realize_beat(fig, p, nxt[j] if nxt else None, k_rn, k, ev.beats)
+            else:
+                seq = [(p.midi, ev.beats)]
+            for idx, (m, ql) in enumerate(seq):
+                n = note.Note(m, quarterLength=ql)
+                n.pitch = _respell(n.pitch, p, ev, k)
+                n.stemDirection = "up" if v in "ST" else "down"
+                if vel and v in vel:
+                    n.volume.velocity = vel[v]
+                if v == "B" and idx == 0:
+                    n.addLyric(ev.figure)
+                # のばす：掛留の指定（ソプラノの ~）か、装飾モードで「動かない声部」の同じ音
+                hold_here = (v == "S" and getattr(ev, "s_held", False)) or \
+                            (figures is not None and (fig in (None, "hold")) and len(seq) == 1)
+                prev = last[v]
+                if idx == 0 and hold_here and prev is not None and prev.pitch.midi == m:
+                    prev.tie = m21tie.Tie("start" if prev.tie is None else "continue")
                     n.tie = m21tie.Tie("stop")
-                prev_s = n
-            lines[v].append(n)
+                last[v] = n
+                lines[v].append(n)
     for v, p in lines.items():
         p.insert(0, m21meter.TimeSignature(ts))
         lines[v] = p.makeMeasures()

@@ -141,3 +141,49 @@ def report(problems: list[Problem]) -> str:
         return "✓ 問題なし"
     order = {"error": 0, "warning": 1, "info": 2}
     return "\n".join(str(p) for p in sorted(problems, key=lambda p: order[p.severity]))
+
+
+def check_realized(score, style="bach") -> list[Problem]:
+    """装飾を付けたあとの実際の音で、声部間の連続5度・8度を16分音符の格子で調べる。
+
+    score は satb_grand の出力（上段：S・A の2声部、下段：T・B の2声部）。
+    """
+    from music21 import stream as m21stream
+    sev = STYLES[style]
+    names = {(0, 0): "S", (0, 1): "A", (1, 0): "T", (1, 1): "B"}
+    lines = {}
+    for pi, part in enumerate(score.parts[:2]):
+        for m in part.getElementsByClass(m21stream.Measure):
+            for vi, v in enumerate(m.voices):
+                for n in v.notes:
+                    off = float(m.offset + n.offset)
+                    lines.setdefault(names[(pi, vi)], []).append((off, off + float(n.quarterLength), n.pitch.midi))
+    end = max(e for ln in lines.values() for _, e, _ in ln)
+    grid = [i * 0.25 for i in range(int(end / 0.25))]
+
+    def at(v, t):
+        for st, en, m in lines.get(v, []):
+            if st <= t < en:
+                return m, st == t
+        return None, False
+
+    out = []
+    order = ["B", "T", "A", "S"]
+    for g0, g1 in zip(grid, grid[1:]):
+        for i in range(4):
+            for j in range(i + 1, 4):
+                lo, hi = order[i], order[j]
+                (a0, _), (b0, _) = at(lo, g0), at(hi, g0)
+                (a1, na), (b1, nb) = at(lo, g1), at(hi, g1)
+                if None in (a0, b0, a1, b1) or not (na or nb):
+                    continue
+                if a0 == a1 or b0 == b1 or (a1 - a0) * (b1 - b0) <= 0:
+                    continue
+                ia, ib = (b0 - a0) % 12, (b1 - a1) % 12
+                if ia == ib and ia in (0, 7):
+                    rule = "parallel_8ve" if ia == 0 else "parallel_5th"
+                    if sev[rule] != "off":
+                        bar, beat = int(g1 // 4) + 1, g1 % 4 + 1
+                        out.append(Problem(sev[rule], rule, f"{bar}小節 {beat:g}拍目（装飾）",
+                                           f"{lo}–{hi} 連続{'8度' if ia == 0 else '5度'}"))
+    return out

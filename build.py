@@ -56,6 +56,11 @@ def main():
     if not a.no_render:
         piece.VARIANT = a.variant
         score = piece.realize(events, k)
+        if getattr(piece, "FIGURES", None) or a.variant in getattr(piece, "FIGURE_VARIANTS", {}):
+            rp = lint.check_realized(score, style=style)
+            print("-- 装飾後の検査 --")
+            print(lint.report(rp))
+            problems += rp
         score.insert(0, metadata.Metadata(title=getattr(piece, "TITLE", name), composer=""))
         for f in render(score, d / "out", name):
             print("→", f)

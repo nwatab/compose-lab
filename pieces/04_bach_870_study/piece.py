@@ -38,8 +38,21 @@ TENOR_VARIANTS = {
 }
 VARIANT = None
 
+# 第3層：装飾。動く声部は1つだけ（1〜2小節はソプラノ、3〜4小節はテノール）、ほかはのばす
+# 部品：hold（のばす） pass（音階でつなぐ） arp（分散和音） neigh（刺繍音）
+FIGURE_VARIANTS = {
+    "figured": {
+        # 2小節4拍目は hold：pass だとソプラノが最後の16分でアルトのファと重なり、ミへ同時に進む（連続1度）ため
+        "S": "pass pass pass pass | pass pass pass hold | hold hold hold hold | hold hold hold hold",
+        "T": "hold hold hold hold | hold hold hold hold | pass pass pass pass | pass pass pass hold",
+    },
+}
+
 
 def realize(events, k):
+    if VARIANT in FIGURE_VARIANTS:
+        return satb_grand(events, k, bpm=60, vel={"S": 92, "T": 92, "A": 52, "B": 60},
+                          figures=FIGURE_VARIANTS[VARIANT])
     if VARIANT in (None, "imitation", "inversion"):   # 旋律を持つソプラノとテノールを強く、アルトとバスを弱く
         return satb_grand(events, k, bpm=60, vel={"S": 92, "T": 92, "A": 52, "B": 60})
     return satb_grand(events, k, bpm=60)
