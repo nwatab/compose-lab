@@ -44,9 +44,10 @@ FIGURE_VARIANTS = {
     "figured": {
         # 1小節4拍目（V7/IV）はA案：870 の1-4拍目（ミ ソ ド シ♭）の形。ド5→シ♭5 の短7度でシ♭を目立たせる
         # （C案 ミ5 ド5 ソ4 シ♭5 の10度跳躍と聴き比べて、Aを採用）
+        # 1小節2拍目は走句（run）：32分音符で駆け上がる。少し急だが良くなった（ユーザー判断）
         # 1〜2小節は複旋律（comp）：アルトとソプラノを「低・高・低・高」と交互に弾く（BWV 870 冒頭の型）
         # 前の版（pass、ハノン的に聞こえた）は stages/02_figured_draft に保存
-        "S": "comp comp comp E5.G5.C5.Bb5 | comp comp comp comp | hold hold hold hold | hold hold hold hold",
+        "S": "comp run comp E5.G5.C5.Bb5 | comp comp comp comp | hold hold hold hold | hold hold hold hold",
         "T": "hold hold hold hold | hold hold hold hold | pass pass pass pass | pass pass pass hold",
     },
 }

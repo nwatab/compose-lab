@@ -8,6 +8,8 @@
 - pass  : 音階でつなぐ（経過音）。距離が短ければ刺繍音で埋める
 - arp   : 和音の構成音を上下する（分散和音）
 - neigh : 隣の音へ行って戻る（刺繍音）
+- run   : 走句（ソプラノに書く）。前半は32分音符4つで音階を駆け抜け、後半は16分音符2つ（和音の音）で
+          次の拍の音へ向かう（BWV 870 2小節目 ラソファミ ファ ラ の型）。その拍のアルトは吸収される
 - comp  : 複旋律（ソプラノに書く）。アルトとソプラノを「低・高・低・高」と交互に弾く。
           後半の2音は、それぞれの線が次の拍へ向かう経過音（BWV 870 冒頭の ソ ミ ファ レ の型）。
           その拍のアルトは独立して鳴らさない（ソプラノの線に吸収される）
@@ -109,6 +111,29 @@ def realize_comp(a: pitch.Pitch, s: pitch.Pitch, a_next: pitch.Pitch | None, s_n
 
     am, sm = a.midi, s.midi
     return [(am, SUB), (sm, SUB), (mid(am, a_next), SUB), (mid(sm, s_next), SUB)]
+
+
+def realize_run(x: pitch.Pitch, y: pitch.Pitch | None, rn: roman.RomanNumeral,
+                k: m21key.Key, beats: float = 1.0) -> list[tuple[int, float]]:
+    """走句の1拍：32分音符4つで y の方向へ音階を進み、16分音符2つで折り返して y に近づく。
+
+    - 前半：x から y の向き（同じ音なら下）へ音階で4音（y を通り越してもよい）
+    - 後半1音目：前半の最後から、反対向きに1歩戻った音
+    - 後半2音目：和音の音のうち y に一番近い音（y そのものは避け、次の拍で新しく鳴らす）
+    """
+    if int(round(beats / SUB)) != 4:
+        raise ValueError("run は1拍（16分音符4つ）の和音にだけ使える")
+    scale = _scale_midis(rn, k)
+    chord = _chord_midis(rn)
+    xm = x.midi
+    ym = y.midi if y is not None else xm
+    down = ym <= xm
+    i = scale.index(xm) if xm in scale else min(range(len(scale)), key=lambda j: abs(scale[j] - xm))
+    step = -1 if down else 1
+    fast = [scale[i + step * t] for t in range(4)]
+    back = scale[scale.index(fast[-1]) - step]
+    near = min((m for m in chord if m != ym), key=lambda m: (abs(m - ym), m))
+    return [(m, SUB / 2) for m in fast] + [(back, SUB), (near, SUB)]
 
 
 def parse_figures(text: str | None, n: int) -> list[str] | None:

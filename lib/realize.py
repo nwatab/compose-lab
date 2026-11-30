@@ -85,7 +85,7 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
     from music21 import clef, layout
 
     from music21 import tie as m21tie
-    from .figures import parse_figures, realize_beat, realize_comp
+    from .figures import parse_figures, realize_beat, realize_comp, realize_run
 
     figs = {v: parse_figures(figures.get(v), len(events)) if figures else None for v in "SATB"}
     lines = {v: stream.Part() for v in "SATB"}
@@ -97,7 +97,7 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
             fig = figs[v][i] if figs[v] else None
             sfig = figs["S"][i] if figs["S"] else None
             literal = sfig is not None and "." in sfig     # 例 "E5.G5.C5.Bb5"：その拍の16分音符を直接書く
-            comp = sfig == "comp" or literal
+            comp = sfig in ("comp", "run") or literal    # アルトをソプラノの線に吸収する部品
             if v == "A" and comp:      # 複旋律：アルトはソプラノの線に吸収されるので、独立しては鳴らさない
                 r = note.Rest(quarterLength=ev.beats)
                 r.style.hideObjectOnPrint = True   # 楽譜に休符を並べない（1本の線として見せる）
@@ -107,6 +107,8 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
             if v == "S" and literal:
                 ps = [pitch.Pitch(t.replace("b", "-") if len(t) > 2 else t) for t in sfig.split(".")]
                 seq = [(q.midi, ev.beats / len(ps)) for q in ps]
+            elif v == "S" and sfig == "run":
+                seq = realize_run(s, nxt[3] if nxt else None, ev.roman(k), k, ev.beats)
             elif v == "S" and comp:
                 seq = realize_comp(a, s, nxt[2] if nxt else None, nxt[3] if nxt else None,
                                    ev.roman(k), k, ev.beats)
