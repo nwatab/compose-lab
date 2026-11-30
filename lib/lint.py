@@ -16,6 +16,13 @@ STYLES = {
         "spacing": "warning", "range": "warning",
         "leading_tone": "warning", "seventh": "warning",
     },
+    # バッハの鍵盤曲：規則は bach と同じ。合唱の声域はピアノには当てはまらないので見ない
+    "bach_keyboard": {
+        "parallel_8ve": "error", "parallel_5th": "error",
+        "contrary_perfect": "info", "hidden_outer": "warning", "crossing": "error",
+        "spacing": "warning", "range": "off",
+        "leading_tone": "warning", "seventh": "warning",
+    },
     # ミニマル／ポップス系のパッド：平行は様式として許容し、記録だけ残す
     "minimal": {
         "parallel_8ve": "info", "parallel_5th": "info",

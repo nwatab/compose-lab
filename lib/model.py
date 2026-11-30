@@ -61,7 +61,20 @@ def parse_melody(text: str | None, n: int) -> list[str | None] | None:
     return [None if t == "?" else t[0] + t[1:].replace("b", "-") for t in toks]
 
 
-def parse(rows, k: m21key.Key, melody: str | None = None) -> list[ChordEvent]:
+def parse_bass(text: str | None, n: int) -> list[str | None] | None:
+    """BASS = "C2 C2 ... | F2 E2" のような、和音1つにつき1音のバス指定を読む（オクターブ必須、"?" は自動）。
+
+    和音の構成音でない音も書ける（保続低音）。
+    """
+    if not text:
+        return None
+    toks = text.replace("|", " ").split()
+    if len(toks) != n:
+        raise ValueError(f"BASS の音の数（{len(toks)}）が和音の数（{n}）と合わない")
+    return [None if t == "?" else t[0] + t[1:].replace("b", "-") for t in toks]
+
+
+def parse(rows, k: m21key.Key, melody: str | None = None, bass: str | None = None) -> list[ChordEvent]:
     """(度数, 拍[, ボイシング]) の列を検証しつつ ChordEvent に変換する。
 
     ボイシングを省いた和音は lib.voicing.auto_voice で自動配置する
@@ -73,13 +86,15 @@ def parse(rows, k: m21key.Key, melody: str | None = None) -> list[ChordEvent]:
 
     rows = [tuple(r) for r in rows]
     pinned = {i: r[2] for i, r in enumerate(rows) if len(r) > 2 and r[2]}
-    voicings = auto_voice([r[0] for r in rows], k, pinned, parse_melody(melody, len(rows)))
+    basses = parse_bass(bass, len(rows))
+    voicings = auto_voice([r[0] for r in rows], k, pinned, parse_melody(melody, len(rows)), basses)
 
     events = []
-    for (figure, beats, *_), voicing in zip(rows, voicings):
+    for i, ((figure, beats, *_), voicing) in enumerate(zip(rows, voicings)):
         ev = ChordEvent(figure, beats, voicing)
         chord_pcs = {p.pitchClass for p in ev.roman(k).pitches}
-        for p in ev.pitches():
+        pedal = bool(basses and basses[i])
+        for p in ev.pitches()[1 if pedal else 0:]:   # 指定したバスは構成音でなくてよい
             if p.pitchClass not in chord_pcs:
                 raise ValueError(f"{figure}: {p.nameWithOctave} は {figure} の構成音ではない")
         events.append(ev)

@@ -1,0 +1,22 @@
+"""バッハ 平均律第2巻 第1番 前奏曲（BWV 870）の1〜4小節の和声を借りた習作。
+
+和声とバスは、手で分析したバッハの骨格（2026-11-29〜30）。
+ソプラノ（MELODY）は自分で書く。内声は自動配置。
+"""
+from lib.realize import satb_grand
+
+KEY = "C"
+STYLE = "bach_keyboard"
+
+#           1小節目                 2小節目            3小節目              4小節目
+PROGRESSION = "I I V7/IV V7/IV | IV ii7 viio V7 | I I I V7/IV | IV ii65 V42 I6"
+
+# バス：1〜3小節頭はドの保続低音（和音の構成音でなくてもよい）
+BASS = "C2 C2 C2 C2 | C2 C2 C2 C2 | C2 C3 C3 G2 | F2 F2 F2 E2"
+
+# ソプラノ：自分で書く（"?" は自動）。1拍1音、オクターブは省略可
+MELODY = None
+
+
+def realize(events, k):
+    return satb_grand(events, k, bpm=60)

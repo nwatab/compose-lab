@@ -24,7 +24,8 @@ def _spell(midi: int, name: str) -> str:
     return p.nameWithOctave
 
 
-def _candidates(rn: roman.RomanNumeral):
+def _candidates(rn: roman.RomanNumeral, bass: pitch.Pitch | None = None):
+    """bass を渡すと、バスをその音に固定する（保続低音など、和音の構成音でなくてもよい）。"""
     names = {p.pitchClass: p.name for p in rn.pitches}
     pcs = set(names)
     root, third = rn.root().pitchClass, rn.third.pitchClass
@@ -38,12 +39,15 @@ def _candidates(rn: roman.RomanNumeral):
         return [m for m in range(lo, hi + 1) if m % 12 in pcset]
 
     out = []
-    for b in notes(RANGES["B"], {bass_pc}):
+    basses = [bass.midi] if bass is not None else notes(RANGES["B"], {bass_pc})
+    if bass is not None:
+        names.setdefault(bass.pitchClass, bass.name)
+    for b in basses:
         for t, a, s in product(notes(RANGES["T"], pcs), notes(RANGES["A"], pcs), notes(RANGES["S"], pcs)):
             if not (b <= t <= a <= s) or s - a > 12 or a - t > 12:
                 continue
             v = (b, t, a, s)
-            have = [m % 12 for m in v]
+            have = [m % 12 for m in v if m % 12 in pcs]   # 保続低音（構成音でないバス）は数えない
             if root not in have or third not in have:
                 continue
             if seventh is not None and seventh not in have:
@@ -107,12 +111,13 @@ def _transition(a, b, ra, rb):
     return cost
 
 
-def auto_voice(figures, k, pinned=None, soprano=None) -> list[str]:
+def auto_voice(figures, k, pinned=None, soprano=None, bass=None) -> list[str]:
     """figures: 度数の列。pinned: {index: "B T A S"} 固定するボイシング。
     soprano: 和音ごとのソプラノの音名（"E"、"F#" など。None は自由）。オクターブは自動で決める。
     """
     pinned = pinned or {}
     soprano = soprano or [None] * len(figures)
+    bass = bass or [None] * len(figures)
     rns = [roman.RomanNumeral(f, k) for f in figures]
     for i, (rn, sp) in enumerate(zip(rns, soprano)):
         if sp and pitch.Pitch(sp).pitchClass not in {p.pitchClass for p in rn.pitches}:
@@ -124,7 +129,7 @@ def auto_voice(figures, k, pinned=None, soprano=None) -> list[str]:
             ps = [pitch.Pitch(n) for n in pinned[i].split()]
             layers.append([(tuple(p.midi for p in ps), 0.0, [p.name for p in ps])])
         else:
-            cands = _candidates(rn)
+            cands = _candidates(rn, pitch.Pitch(bass[i]) if bass[i] else None)
             if soprano[i]:
                 sp = pitch.Pitch(soprano[i])
                 if any(ch.isdigit() for ch in soprano[i]):   # "B4" のようにオクターブ指定あり

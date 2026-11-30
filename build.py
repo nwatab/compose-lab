@@ -40,7 +40,7 @@ def main():
     name = d.name + (f"_{a.variant}" if a.variant else "") + (f"_{a.texture}" if a.texture else "")
     if a.texture:
         piece.TEXTURE = a.texture
-    events = model.parse(rows, k, getattr(piece, "MELODY", None))
+    events = model.parse(rows, k, getattr(piece, "MELODY", None), getattr(piece, "BASS", None))
     style = a.style or getattr(piece, "STYLE", "bach")
 
     print(f"== {name}  key={k}  style={style}")
