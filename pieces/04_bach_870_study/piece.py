@@ -25,16 +25,19 @@ MELODY_VARIANTS = {
     # 後半を低く静かに歌う：ミ4 を5拍のばし、4小節1拍目（IV）で掛留 → レに解決（バッハの3〜4小節の右手と同じ発想）
     "low": "C5 E5 G5 Bb5 | A5 ? ? ? | E4 E4~ E4~ E4~ | E4~ D4 B3 C4",
     "imitation": "C5 E5 G5 Bb5 | A5 ? ? ? | E4 E4~ E4~ E4~ | E4~ D4 B3 C4",
+    "inversion": "C5 E5 G5 Bb5 | A5 ? ? ? | E4 E4~ E4~ E4~ | E4~ D4 B3 C4",
 }
 
 # 模倣：2回目（3小節目〜）で、テノールが1回目のソプラノ（ド ミ ソ シ♭｜ラ）を低い音域で繰り返す
 TENOR_VARIANTS = {
     "imitation": "? ? ? ? | ? ? ? ? | C3 E3 G3 Bb3 | A3 ? ? ?",
+    # 反行：向きを逆にする（上↑上↑上↑下↓ → 下↓下↓下↓上↑）。音程は和音に合わせて調整（4度・3度・3度・4度）
+    "inversion": "? ? ? ? | ? ? ? ? | C4 G3 E3 C3 | F3 ? ? ?",
 }
 VARIANT = None
 
 
 def realize(events, k):
-    if VARIANT == "imitation":   # 旋律を持つソプラノとテノールを強く、アルトとバスを弱く
+    if VARIANT in ("imitation", "inversion"):   # 旋律を持つソプラノとテノールを強く、アルトとバスを弱く
         return satb_grand(events, k, bpm=60, vel={"S": 92, "T": 92, "A": 52, "B": 60})
     return satb_grand(events, k, bpm=60)
