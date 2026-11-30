@@ -34,13 +34,16 @@ def main():
     d = Path(a.piece)
     piece = load(d)
     k = m21key.Key(piece.KEY)
-    prog = piece.VARIANTS[a.variant] if a.variant else getattr(piece, "PROGRESSION", None)
-    rows = (getattr(piece, "SKELETON", None) if not a.variant else None) or model.from_progression(
+    prog = piece.VARIANTS[a.variant] if a.variant in getattr(piece, "VARIANTS", {}) else getattr(piece, "PROGRESSION", None)
+    rows = (getattr(piece, "SKELETON", None) if a.variant not in getattr(piece, "VARIANTS", {}) else None) or model.from_progression(
         prog, getattr(piece, "BEATS_PER_BAR", 4))
     name = d.name + (f"_{a.variant}" if a.variant else "") + (f"_{a.texture}" if a.texture else "")
     if a.texture:
         piece.TEXTURE = a.texture
-    events = model.parse(rows, k, getattr(piece, "MELODY", None), getattr(piece, "BASS", None))
+    melody = getattr(piece, "MELODY", None)
+    if a.variant and a.variant in getattr(piece, "MELODY_VARIANTS", {}):
+        melody = piece.MELODY_VARIANTS[a.variant]   # 旋律だけを差し替えた聴き比べ
+    events = model.parse(rows, k, melody, getattr(piece, "BASS", None))
     style = a.style or getattr(piece, "STYLE", "bach")
 
     print(f"== {name}  key={k}  style={style}")

@@ -13,7 +13,7 @@
 from itertools import product
 from music21 import pitch, roman
 
-RANGES = {"B": (40, 62), "T": (48, 67), "A": (55, 74), "S": (60, 79)}
+RANGES = {"B": (40, 62), "T": (48, 67), "A": (55, 76), "S": (60, 84)}   # S・A の上限は鍵盤曲向けに少し広げてある
 BIG = 1000
 
 

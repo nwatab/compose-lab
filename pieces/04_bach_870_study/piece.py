@@ -17,6 +17,12 @@ BASS = "C2 C2 C2 C2 | C2 C2 C2 C2 | C2 C3 C3 G2 | F2 F2 F2 E2"
 # ソプラノ：自分で書く（"?" は自動）。1拍1音、オクターブは省略可
 MELODY = "C ? ? ? | ? ? ? ? | C ? ? ? | ? ? ? C"   # 最初・1回目のゴール・最後をド（2026-11-30 自作）
 
+# 2小節目に向けた山の作り方の聴き比べ（python build.py pieces/04_bach_870_study --variant B）
+MELODY_VARIANTS = {
+    "B": "C5 E5 G5 G5 | A5 ? ? ? | C ? ? ? | ? ? ? C",    # 分散和音で登って、ラ（高）を山に
+    "C": "C5 E5 G5 Bb5 | A5 ? ? ? | C ? ? ? | ? ? ? C",   # 高いシ♭からラへ半音で下りる（半音の嘆息）
+}
+
 
 def realize(events, k):
     return satb_grand(events, k, bpm=60)
