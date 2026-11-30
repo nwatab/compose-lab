@@ -15,7 +15,7 @@ PROGRESSION = "I I V7/IV V7/IV | IV ii7 viio V7 | I I I V7/IV | IV ii65 V42 I6"
 BASS = "C2 C2 C2 C2 | C2 C2 C2 C2 | C2 C3 C3 G2 | F2 F2 F2 E2"
 
 # ソプラノ：自分で書く（"?" は自動）。1拍1音、オクターブは省略可
-MELODY = None
+MELODY = "C ? ? ? | ? ? ? ? | C ? ? ? | ? ? ? C"   # 最初・1回目のゴール・最後をド（2026-11-30 自作）
 
 
 def realize(events, k):
