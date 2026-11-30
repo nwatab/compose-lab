@@ -15,6 +15,7 @@ class ChordEvent:
     figure: str           # 例 "V7", "ii6", "VI"
     beats: float          # 四分音符単位の長さ
     voicing: str          # "C3 G3 E4 C5"（B T A S の順）
+    s_held: bool = False  # ソプラノを前の拍からタイでのばす（掛留を含む）
 
     def pitches(self) -> list[pitch.Pitch]:
         ps = [pitch.Pitch(n) for n in self.voicing.split()]
@@ -52,13 +53,23 @@ def parse_melody(text: str | None, n: int) -> list[str | None] | None:
 
     "?" はその和音のソプラノを自由（自動）にする。"|" は読みやすさのためだけで無視する。
     オクターブは省略すると自動。"B4" のように数字を付けると固定する（C4 = 中央のド）。
+    "E4~" のように「~」を付けると、前の拍の同じ音からタイでのばす。和音の構成音でなければ掛留音になり、
+    次の拍で2度下がって解決しなければならない（lint が確認する）。オクターブ必須。
     """
     if not text:
         return None
     toks = [t for t in text.replace("|", " ").split()]
     if len(toks) != n:
         raise ValueError(f"MELODY の音の数（{len(toks)}）が和音の数（{n}）と合わない")
-    return [None if t == "?" else t[0] + t[1:].replace("b", "-") for t in toks]
+    out = []
+    for t in toks:
+        if t == "?":
+            out.append(None)
+            continue
+        if t.endswith("~") and not any(ch.isdigit() for ch in t):
+            raise ValueError(f"MELODY の {t}: 「~」を付ける音はオクターブまで書く（例 E4~）")
+        out.append(t[0] + t[1:].replace("b", "-"))
+    return out
 
 
 def parse_bass(text: str | None, n: int) -> list[str | None] | None:
@@ -71,7 +82,15 @@ def parse_bass(text: str | None, n: int) -> list[str | None] | None:
     toks = text.replace("|", " ").split()
     if len(toks) != n:
         raise ValueError(f"BASS の音の数（{len(toks)}）が和音の数（{n}）と合わない")
-    return [None if t == "?" else t[0] + t[1:].replace("b", "-") for t in toks]
+    out = []
+    for t in toks:
+        if t == "?":
+            out.append(None)
+            continue
+        if t.endswith("~") and not any(ch.isdigit() for ch in t):
+            raise ValueError(f"MELODY の {t}: 「~」を付ける音はオクターブまで書く（例 E4~）")
+        out.append(t[0] + t[1:].replace("b", "-"))
+    return out
 
 
 def parse(rows, k: m21key.Key, melody: str | None = None, bass: str | None = None) -> list[ChordEvent]:
@@ -87,14 +106,16 @@ def parse(rows, k: m21key.Key, melody: str | None = None, bass: str | None = Non
     rows = [tuple(r) for r in rows]
     pinned = {i: r[2] for i, r in enumerate(rows) if len(r) > 2 and r[2]}
     basses = parse_bass(bass, len(rows))
-    voicings = auto_voice([r[0] for r in rows], k, pinned, parse_melody(melody, len(rows)), basses)
+    sops = parse_melody(melody, len(rows))
+    voicings = auto_voice([r[0] for r in rows], k, pinned, sops, basses)
 
     events = []
     for i, ((figure, beats, *_), voicing) in enumerate(zip(rows, voicings)):
-        ev = ChordEvent(figure, beats, voicing)
+        held = bool(sops and sops[i] and sops[i].endswith("~"))
+        ev = ChordEvent(figure, beats, voicing, s_held=held)
         chord_pcs = {p.pitchClass for p in ev.roman(k).pitches}
         pedal = bool(basses and basses[i])
-        for p in ev.pitches()[1 if pedal else 0:]:   # 指定したバスは構成音でなくてよい
+        for p in ev.pitches()[1 if pedal else 0: 3 if held else 4]:   # 指定したバス・掛留音は構成音でなくてよい
             if p.pitchClass not in chord_pcs:
                 raise ValueError(f"{figure}: {p.nameWithOctave} は {figure} の構成音ではない")
         events.append(ev)

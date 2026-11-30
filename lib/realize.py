@@ -66,7 +66,9 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0) -> stre
     """
     from music21 import clef, layout
 
+    from music21 import tie as m21tie
     lines = {v: stream.Part() for v in "SATB"}
+    prev_s = None
     for ev in events:
         b, t, a, s = ev.pitches()
         for v, p in zip("SATB", (s, a, t, b)):
@@ -74,6 +76,11 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0) -> stre
             n.stemDirection = "up" if v in "ST" else "down"
             if v == "B":
                 n.addLyric(ev.figure)
+            if v == "S":
+                if getattr(ev, "s_held", False) and prev_s is not None and prev_s.pitch.midi == p.midi:
+                    prev_s.tie = m21tie.Tie("start" if prev_s.tie is None else "continue")
+                    n.tie = m21tie.Tie("stop")
+                prev_s = n
             lines[v].append(n)
     for v, p in lines.items():
         p.insert(0, m21meter.TimeSignature(ts))

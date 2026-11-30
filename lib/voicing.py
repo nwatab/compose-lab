@@ -13,7 +13,7 @@
 from itertools import product
 from music21 import pitch, roman
 
-RANGES = {"B": (40, 62), "T": (48, 67), "A": (55, 76), "S": (60, 84)}   # S・A の上限は鍵盤曲向けに少し広げてある
+RANGES = {"B": (40, 62), "T": (48, 67), "A": (55, 76), "S": (55, 84)}   # S の範囲は鍵盤曲向けに広げてある（低く歌う場所に対応）
 BIG = 1000
 
 
@@ -24,8 +24,10 @@ def _spell(midi: int, name: str) -> str:
     return p.nameWithOctave
 
 
-def _candidates(rn: roman.RomanNumeral, bass: pitch.Pitch | None = None):
-    """bass を渡すと、バスをその音に固定する（保続低音など、和音の構成音でなくてもよい）。"""
+def _candidates(rn: roman.RomanNumeral, bass: pitch.Pitch | None = None,
+                soprano: pitch.Pitch | None = None):
+    """bass を渡すと、バスをその音に固定する（保続低音など、和音の構成音でなくてもよい）。
+    soprano を渡すと、ソプラノをその高さに固定する（掛留音など、構成音でなくてもよい）。"""
     names = {p.pitchClass: p.name for p in rn.pitches}
     pcs = set(names)
     root, third = rn.root().pitchClass, rn.third.pitchClass
@@ -42,12 +44,15 @@ def _candidates(rn: roman.RomanNumeral, bass: pitch.Pitch | None = None):
     basses = [bass.midi] if bass is not None else notes(RANGES["B"], {bass_pc})
     if bass is not None:
         names.setdefault(bass.pitchClass, bass.name)
+    sops = [soprano.midi] if soprano is not None else notes(RANGES["S"], pcs)
+    if soprano is not None:
+        names.setdefault(soprano.pitchClass, soprano.name)
     for b in basses:
-        for t, a, s in product(notes(RANGES["T"], pcs), notes(RANGES["A"], pcs), notes(RANGES["S"], pcs)):
+        for t, a, s in product(notes(RANGES["T"], pcs), notes(RANGES["A"], pcs), sops):
             if not (b <= t <= a <= s) or s - a > 12 or a - t > 12:
                 continue
             v = (b, t, a, s)
-            have = [m % 12 for m in v if m % 12 in pcs]   # 保続低音（構成音でないバス）は数えない
+            have = [m % 12 for m in v if m % 12 in pcs]   # 保続低音・掛留音（構成音でない音）は数えない
             if root not in have or third not in have:
                 continue
             if seventh is not None and seventh not in have:
@@ -119,18 +124,22 @@ def auto_voice(figures, k, pinned=None, soprano=None, bass=None) -> list[str]:
     soprano = soprano or [None] * len(figures)
     bass = bass or [None] * len(figures)
     rns = [roman.RomanNumeral(f, k) for f in figures]
+    held = [bool(sp) and sp.endswith("~") for sp in soprano]
+    soprano = [sp.rstrip("~") if sp else sp for sp in soprano]
     for i, (rn, sp) in enumerate(zip(rns, soprano)):
-        if sp and pitch.Pitch(sp).pitchClass not in {p.pitchClass for p in rn.pitches}:
+        if sp and not held[i] and pitch.Pitch(sp).pitchClass not in {p.pitchClass for p in rn.pitches}:
             names = " ".join(p.name for p in rn.pitches)
-            raise ValueError(f"#{i + 1} {figures[i]}: ソプラノの {sp} は構成音ではない（{figures[i]} = {names}）")
+            raise ValueError(f"#{i + 1} {figures[i]}: ソプラノの {sp} は構成音ではない（{figures[i]} = {names}）"
+                             "。掛留にするなら前の拍と同じ高さで「~」を付ける")
     layers = []
     for i, rn in enumerate(rns):
         if i in pinned:
             ps = [pitch.Pitch(n) for n in pinned[i].split()]
             layers.append([(tuple(p.midi for p in ps), 0.0, [p.name for p in ps])])
         else:
-            cands = _candidates(rn, pitch.Pitch(bass[i]) if bass[i] else None)
-            if soprano[i]:
+            fixed = pitch.Pitch(soprano[i]) if soprano[i] and held[i] else None
+            cands = _candidates(rn, pitch.Pitch(bass[i]) if bass[i] else None, fixed)
+            if soprano[i] and not fixed:
                 sp = pitch.Pitch(soprano[i])
                 if any(ch.isdigit() for ch in soprano[i]):   # "B4" のようにオクターブ指定あり
                     cands = [c for c in cands if c[0][3] == sp.midi]

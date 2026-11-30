@@ -14,21 +14,21 @@ STYLES = {
         "parallel_8ve": "error", "parallel_5th": "error",
         "contrary_perfect": "info", "hidden_outer": "warning", "crossing": "error",
         "spacing": "warning", "range": "warning",
-        "leading_tone": "warning", "seventh": "warning",
+        "leading_tone": "warning", "seventh": "warning", "suspension": "warning",
     },
     # バッハの鍵盤曲：規則は bach と同じ。合唱の声域はピアノには当てはまらないので見ない
     "bach_keyboard": {
         "parallel_8ve": "error", "parallel_5th": "error",
         "contrary_perfect": "info", "hidden_outer": "warning", "crossing": "error",
         "spacing": "warning", "range": "off",
-        "leading_tone": "warning", "seventh": "warning",
+        "leading_tone": "warning", "seventh": "warning", "suspension": "warning",
     },
     # ミニマル／ポップス系のパッド：平行は様式として許容し、記録だけ残す
     "minimal": {
         "parallel_8ve": "info", "parallel_5th": "info",
         "contrary_perfect": "off", "hidden_outer": "off", "crossing": "warning",
         "spacing": "info", "range": "warning",
-        "leading_tone": "off", "seventh": "info",
+        "leading_tone": "off", "seventh": "info", "suspension": "info",
     },
 }
 
@@ -75,6 +75,19 @@ def check(events: list[ChordEvent], k: m21key.Key, style="bach", loop=False) -> 
             lo, hi = RANGES[v]
             if not lo <= m <= hi:
                 add("range", where, f"{v} が声域外")
+
+    # 掛留：前の拍と同じ音で準備され、次の拍で2度下がって解決するか
+    for i, ev in enumerate(events):
+        s_ = ev.pitches()[3]
+        if not getattr(ev, "s_held", False):
+            continue
+        if s_.pitchClass in {p.pitchClass for p in ev.roman(k).pitches}:
+            continue   # 構成音をのばしているだけ
+        where = _label(i, ev)
+        if i == 0 or events[i - 1].pitches()[3].midi != s_.midi:
+            add("suspension", where, "掛留音が前の拍で準備されていない")
+        if i + 1 >= len(events) or not (-2 <= events[i + 1].pitches()[3].midi - s_.midi <= -1):
+            add("suspension", where, "掛留音が次の拍で2度下がって解決しない")
 
     # 連結に対するチェック
     pairs = list(zip(events, events[1:]))
