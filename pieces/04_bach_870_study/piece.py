@@ -15,8 +15,10 @@ PROGRESSION = "I I V7/IV V7/IV | IV ii7 viio V7 | I I I V7/IV | IV ii65 V42 I6"
 BASS = "C2 C2 C2 C2 | C2 C2 C2 C2 | C2 C3 C3 G2 | F2 F2 F2 E2"
 
 # ソプラノ：自分で書く（"?" は自動）。1拍1音、オクターブは省略可
-# 案Cを採用：高いシ♭から半音でラへ（2026-11-30）。後半（3〜4小節）はこれから
-MELODY = "C5 E5 G5 Bb5 | A5 ? ? ? | C ? ? ? | ? ? ? C"
+# 本線（2026-11-30）：前半は高いシ♭から半音でラへ（案C）、後半は低いミをのばして掛留（低く歌う）
+MELODY = "C5 E5 G5 Bb5 | A5 ? ? ? | E4 E4~ E4~ E4~ | E4~ D4 B3 C4"
+# 本線：後半でテノールが前半のソプラノを反行で模倣
+TENOR = "? ? ? ? | ? ? ? ? | C4 G3 E3 C3 | F3 ? ? ?"
 
 # 2小節目に向けた山の作り方の聴き比べ（python build.py pieces/04_bach_870_study --variant B）
 MELODY_VARIANTS = {
@@ -38,6 +40,6 @@ VARIANT = None
 
 
 def realize(events, k):
-    if VARIANT in ("imitation", "inversion"):   # 旋律を持つソプラノとテノールを強く、アルトとバスを弱く
+    if VARIANT in (None, "imitation", "inversion"):   # 旋律を持つソプラノとテノールを強く、アルトとバスを弱く
         return satb_grand(events, k, bpm=60, vel={"S": 92, "T": 92, "A": 52, "B": 60})
     return satb_grand(events, k, bpm=60)
