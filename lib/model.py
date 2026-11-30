@@ -93,7 +93,18 @@ def parse_bass(text: str | None, n: int) -> list[str | None] | None:
     return out
 
 
-def parse(rows, k: m21key.Key, melody: str | None = None, bass: str | None = None) -> list[ChordEvent]:
+def parse_tenor(text: str | None, n: int) -> list[str | None] | None:
+    """TENOR = "? ? | C3 E3 ..." のような、和音1つにつき1音のテノール指定（オクターブ必須、"?" は自動）。"""
+    if not text:
+        return None
+    toks = text.replace("|", " ").split()
+    if len(toks) != n:
+        raise ValueError(f"TENOR の音の数（{len(toks)}）が和音の数（{n}）と合わない")
+    return [None if t == "?" else t[0] + t[1:].replace("b", "-") for t in toks]
+
+
+def parse(rows, k: m21key.Key, melody: str | None = None, bass: str | None = None,
+          tenor: str | None = None) -> list[ChordEvent]:
     """(度数, 拍[, ボイシング]) の列を検証しつつ ChordEvent に変換する。
 
     ボイシングを省いた和音は lib.voicing.auto_voice で自動配置する
@@ -107,7 +118,7 @@ def parse(rows, k: m21key.Key, melody: str | None = None, bass: str | None = Non
     pinned = {i: r[2] for i, r in enumerate(rows) if len(r) > 2 and r[2]}
     basses = parse_bass(bass, len(rows))
     sops = parse_melody(melody, len(rows))
-    voicings = auto_voice([r[0] for r in rows], k, pinned, sops, basses)
+    voicings = auto_voice([r[0] for r in rows], k, pinned, sops, basses, parse_tenor(tenor, len(rows)))
 
     events = []
     for i, ((figure, beats, *_), voicing) in enumerate(zip(rows, voicings)):

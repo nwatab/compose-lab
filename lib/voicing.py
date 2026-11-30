@@ -116,13 +116,14 @@ def _transition(a, b, ra, rb):
     return cost
 
 
-def auto_voice(figures, k, pinned=None, soprano=None, bass=None) -> list[str]:
+def auto_voice(figures, k, pinned=None, soprano=None, bass=None, tenor=None) -> list[str]:
     """figures: 度数の列。pinned: {index: "B T A S"} 固定するボイシング。
     soprano: 和音ごとのソプラノの音名（"E"、"F#" など。None は自由）。オクターブは自動で決める。
     """
     pinned = pinned or {}
     soprano = soprano or [None] * len(figures)
     bass = bass or [None] * len(figures)
+    tenor = tenor or [None] * len(figures)
     rns = [roman.RomanNumeral(f, k) for f in figures]
     held = [bool(sp) and sp.endswith("~") for sp in soprano]
     soprano = [sp.rstrip("~") if sp else sp for sp in soprano]
@@ -139,6 +140,9 @@ def auto_voice(figures, k, pinned=None, soprano=None, bass=None) -> list[str]:
         else:
             fixed = pitch.Pitch(soprano[i]) if soprano[i] and held[i] else None
             cands = _candidates(rn, pitch.Pitch(bass[i]) if bass[i] else None, fixed)
+            if tenor[i]:   # テノールを指定の高さに固定（模倣など）
+                tp = pitch.Pitch(tenor[i])
+                cands = [c for c in cands if c[0][1] == tp.midi]
             if soprano[i] and not fixed:
                 sp = pitch.Pitch(soprano[i])
                 if any(ch.isdigit() for ch in soprano[i]):   # "B4" のようにオクターブ指定あり

@@ -58,11 +58,12 @@ def piano_score(events: list[ChordEvent], k, ts="4/4", bpm=72) -> stream.Score:
     return score
 
 
-def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0) -> stream.Score:
+def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=None) -> stream.Score:
     """骨格を2段（大譜表）の4声で書く。符尾の向きで声部を区別する。
 
     上段：ソプラノ（符尾↑）・アルト（符尾↓）、下段：テノール（↑）・バス（↓）
     音色は既定でピアノ（program=0）。
+    vel = {"S": 90, "T": 90, ...} を渡すと、声部ごとの打鍵の強さを変えられる（旋律を浮かび上がらせる）。
     """
     from music21 import clef, layout
 
@@ -74,6 +75,8 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0) -> stre
         for v, p in zip("SATB", (s, a, t, b)):
             n = note.Note(p, quarterLength=ev.beats)
             n.stemDirection = "up" if v in "ST" else "down"
+            if vel and v in vel:
+                n.volume.velocity = vel[v]
             if v == "B":
                 n.addLyric(ev.figure)
             if v == "S":

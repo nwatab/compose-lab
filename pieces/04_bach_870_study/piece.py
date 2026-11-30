@@ -24,8 +24,17 @@ MELODY_VARIANTS = {
     "C": "C5 E5 G5 Bb5 | A5 ? ? ? | C ? ? ? | ? ? ? C",   # 高いシ♭からラへ半音で下りる（半音の嘆息）
     # 後半を低く静かに歌う：ミ4 を5拍のばし、4小節1拍目（IV）で掛留 → レに解決（バッハの3〜4小節の右手と同じ発想）
     "low": "C5 E5 G5 Bb5 | A5 ? ? ? | E4 E4~ E4~ E4~ | E4~ D4 B3 C4",
+    "imitation": "C5 E5 G5 Bb5 | A5 ? ? ? | E4 E4~ E4~ E4~ | E4~ D4 B3 C4",
 }
+
+# 模倣：2回目（3小節目〜）で、テノールが1回目のソプラノ（ド ミ ソ シ♭｜ラ）を低い音域で繰り返す
+TENOR_VARIANTS = {
+    "imitation": "? ? ? ? | ? ? ? ? | C3 E3 G3 Bb3 | A3 ? ? ?",
+}
+VARIANT = None
 
 
 def realize(events, k):
+    if VARIANT == "imitation":   # 旋律を持つソプラノとテノールを強く、アルトとバスを弱く
+        return satb_grand(events, k, bpm=60, vel={"S": 92, "T": 92, "A": 52, "B": 60})
     return satb_grand(events, k, bpm=60)

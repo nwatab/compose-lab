@@ -43,7 +43,10 @@ def main():
     melody = getattr(piece, "MELODY", None)
     if a.variant and a.variant in getattr(piece, "MELODY_VARIANTS", {}):
         melody = piece.MELODY_VARIANTS[a.variant]   # 旋律だけを差し替えた聴き比べ
-    events = model.parse(rows, k, melody, getattr(piece, "BASS", None))
+    tenor = getattr(piece, "TENOR", None)
+    if a.variant and a.variant in getattr(piece, "TENOR_VARIANTS", {}):
+        tenor = piece.TENOR_VARIANTS[a.variant]
+    events = model.parse(rows, k, melody, getattr(piece, "BASS", None), tenor)
     style = a.style or getattr(piece, "STYLE", "bach")
 
     print(f"== {name}  key={k}  style={style}")
@@ -51,6 +54,7 @@ def main():
     print(lint.report(problems))
 
     if not a.no_render:
+        piece.VARIANT = a.variant
         score = piece.realize(events, k)
         score.insert(0, metadata.Metadata(title=getattr(piece, "TITLE", name), composer=""))
         for f in render(score, d / "out", name):
