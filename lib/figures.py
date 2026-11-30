@@ -8,6 +8,9 @@
 - pass  : 音階でつなぐ（経過音）。距離が短ければ刺繍音で埋める
 - arp   : 和音の構成音を上下する（分散和音）
 - neigh : 隣の音へ行って戻る（刺繍音）
+- comp  : 複旋律（ソプラノに書く）。アルトとソプラノを「低・高・低・高」と交互に弾く。
+          後半の2音は、それぞれの線が次の拍へ向かう経過音（BWV 870 冒頭の ソ ミ ファ レ の型）。
+          その拍のアルトは独立して鳴らさない（ソプラノの線に吸収される）
 """
 from music21 import key as m21key, pitch, roman
 
@@ -84,7 +87,28 @@ def realize_beat(fig: str, x: pitch.Pitch, y: pitch.Pitch | None, rn: roman.Roma
             notes.append(notes[-1])
         return [(m, SUB) for m in notes]
 
-    raise ValueError(f"知らない部品: {fig}（hold / pass / arp / neigh）")
+    raise ValueError(f"知らない部品: {fig}（hold / pass / arp / neigh / comp）")
+
+
+def realize_comp(a: pitch.Pitch, s: pitch.Pitch, a_next: pitch.Pitch | None, s_next: pitch.Pitch | None,
+                 rn: roman.RomanNumeral, k: m21key.Key, beats: float = 1.0) -> list[tuple[int, float]]:
+    """複旋律の1拍：低（アルト）・高（ソプラノ）・低'・高'。
+
+    低' と 高' は、それぞれの線が次の拍の音へ音階で向かう途中の音。
+    次の音が隣（2度）か同じ音なら、その線は動かさない。
+    """
+    if int(round(beats / SUB)) != 4:
+        raise ValueError("comp は1拍（16分音符4つ）の和音にだけ使える")
+    scale = _scale_midis(rn, k)
+
+    def mid(x, y):
+        if y is None:
+            return x
+        path = _step_path(x, y.midi, scale)
+        return path[len(path) // 2] if len(path) >= 2 else x
+
+    am, sm = a.midi, s.midi
+    return [(am, SUB), (sm, SUB), (mid(am, a_next), SUB), (mid(sm, s_next), SUB)]
 
 
 def parse_figures(text: str | None, n: int) -> list[str] | None:

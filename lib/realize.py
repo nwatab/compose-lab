@@ -1,5 +1,5 @@
 """実現（realization）の部品。骨格をどう鳴らすかはここと各 piece.py に書く。"""
-from music21 import instrument, meter as m21meter, note, stream, tempo as m21tempo
+from music21 import instrument, meter as m21meter, note, pitch, stream, tempo as m21tempo
 
 from .model import ChordEvent
 
@@ -85,7 +85,7 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
     from music21 import clef, layout
 
     from music21 import tie as m21tie
-    from .figures import parse_figures, realize_beat
+    from .figures import parse_figures, realize_beat, realize_comp
 
     figs = {v: parse_figures(figures.get(v), len(events)) if figures else None for v in "SATB"}
     lines = {v: stream.Part() for v in "SATB"}
@@ -95,7 +95,22 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
         nxt = events[i + 1].pitches() if i + 1 < len(events) else None
         for v, p, j in zip("SATB", (s, a, t, b), (3, 2, 1, 0)):
             fig = figs[v][i] if figs[v] else None
-            if fig and fig != "hold":
+            sfig = figs["S"][i] if figs["S"] else None
+            literal = sfig is not None and "." in sfig     # 例 "E5.G5.C5.Bb5"：その拍の16分音符を直接書く
+            comp = sfig == "comp" or literal
+            if v == "A" and comp:      # 複旋律：アルトはソプラノの線に吸収されるので、独立しては鳴らさない
+                r = note.Rest(quarterLength=ev.beats)
+                r.style.hideObjectOnPrint = True   # 楽譜に休符を並べない（1本の線として見せる）
+                lines[v].append(r)
+                last[v] = None
+                continue
+            if v == "S" and literal:
+                ps = [pitch.Pitch(t.replace("b", "-") if len(t) > 2 else t) for t in sfig.split(".")]
+                seq = [(q.midi, ev.beats / len(ps)) for q in ps]
+            elif v == "S" and comp:
+                seq = realize_comp(a, s, nxt[2] if nxt else None, nxt[3] if nxt else None,
+                                   ev.roman(k), k, ev.beats)
+            elif fig and fig != "hold":
                 k_rn = ev.roman(k)
                 seq = realize_beat(fig, p, nxt[j] if nxt else None, k_rn, k, ev.beats)
             else:
