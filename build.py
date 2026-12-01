@@ -46,7 +46,10 @@ def main():
     tenor = getattr(piece, "TENOR", None)
     if a.variant and a.variant in getattr(piece, "TENOR_VARIANTS", {}):
         tenor = piece.TENOR_VARIANTS[a.variant]
-    events = model.parse(rows, k, melody, getattr(piece, "BASS", None), tenor)
+    bass = getattr(piece, "BASS", None)
+    if a.variant and a.variant in getattr(piece, "BASS_VARIANTS", {}):
+        bass = piece.BASS_VARIANTS[a.variant]     # バスだけを差し替えた聴き比べ
+    events = model.parse(rows, k, melody, bass, tenor, getattr(piece, "LH_SPAN", None))
     style = a.style or getattr(piece, "STYLE", "bach")
 
     print(f"== {name}  key={k}  style={style}")

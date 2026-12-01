@@ -8,6 +8,10 @@ from music21 import key as m21key
 from .model import ChordEvent, VOICES
 
 # 規則ごとの重さ。新しいスタイルはここに足す。
+# repeated_short（様式の規則、和声の禁則ではない）：16分音符以下の短い音で、同じ高さを続けて打つ「足踏み」。
+#   バッハの流れる16分音符（BWV 870 の1〜2小節）にはない。タイでのばした音を打ち直すのは許す（3小節目以降に多い）
+# rhythm_gap（様式の規則）：全声部を重ねて、16分音符の位置で誰も新しく音を打たない瞬間。
+#   BWV 870 は少なくとも冒頭6小節、16分の刻みが一度も途切れない。コラール（bach）では見ない
 STYLES = {
     # 芸大和声・バッハのコラール相当
     "bach": {
@@ -15,6 +19,7 @@ STYLES = {
         "contrary_perfect": "info", "hidden_outer": "warning", "crossing": "error",
         "spacing": "warning", "range": "warning",
         "leading_tone": "warning", "seventh": "warning", "suspension": "warning",
+        "repeated_short": "warning", "rhythm_gap": "off",
     },
     # バッハの鍵盤曲：規則は bach と同じ。合唱の声域はピアノには当てはまらないので見ない
     "bach_keyboard": {
@@ -22,6 +27,7 @@ STYLES = {
         "contrary_perfect": "info", "hidden_outer": "warning", "crossing": "error",
         "spacing": "warning", "range": "off",
         "leading_tone": "warning", "seventh": "warning", "suspension": "warning",
+        "repeated_short": "warning", "rhythm_gap": "warning",
     },
     # ミニマル／ポップス系のパッド：平行は様式として許容し、記録だけ残す
     "minimal": {
@@ -29,6 +35,7 @@ STYLES = {
         "contrary_perfect": "off", "hidden_outer": "off", "crossing": "warning",
         "spacing": "info", "range": "warning",
         "leading_tone": "off", "seventh": "info", "suspension": "info",
+        "repeated_short": "off", "rhythm_gap": "off",
     },
 }
 
@@ -168,6 +175,40 @@ def check_realized(score, style="bach") -> list[Problem]:
         return None, False
 
     out = []
+    # 様式：短い音どうしの同音連打（タイのあとの打ち直しは除く）
+    if sev.get("repeated_short", "off") != "off":
+        for pi, part in enumerate(score.parts[:2]):
+            for vi in (0, 1):
+                seq = []
+                for m in part.getElementsByClass(m21stream.Measure):
+                    if len(m.voices) > vi:
+                        seq += [(float(m.offset + n.offset), n) for n in m.voices[vi].notesAndRests]
+                for (t0, a), (t1, b) in zip(seq, seq[1:]):
+                    if not (a.isNote and b.isNote) or a.pitch.midi != b.pitch.midi:
+                        continue
+                    if a.tie is not None and a.tie.type in ("start", "continue"):
+                        continue          # タイでつながっている（のばしている）
+                    if b.tie is not None and b.tie.type == "stop":
+                        continue
+                    if float(a.quarterLength) <= 0.25 and float(b.quarterLength) <= 0.25:
+                        bar, beat = int(t1 // 4) + 1, t1 % 4 + 1
+                        out.append(Problem(sev["repeated_short"], "repeated_short", f"{bar}小節 {beat:g}拍目（装飾）",
+                                           f"{names[(pi, vi)]} が {b.pitch.nameWithOctave} を短い音で続けて打っている（足踏み）"))
+    # 様式：16分音符の刻みの途切れ（全声部を重ねて、誰も新しく打たない16分の位置）
+    if sev.get("rhythm_gap", "off") != "off":
+        onsets = set()
+        for part in score.parts[:2]:
+            for m in part.getElementsByClass(m21stream.Measure):
+                for v in m.voices:
+                    for n in v.notes:
+                        if n.tie is not None and n.tie.type in ("stop", "continue"):
+                            continue
+                        onsets.add(round(float(m.offset + n.offset) * 4) / 4)
+        for g in grid:
+            if g not in onsets:
+                bar, beat = int(g // 4) + 1, g % 4 + 1
+                out.append(Problem(sev["rhythm_gap"], "rhythm_gap", f"{bar}小節 {beat:g}拍目（装飾）",
+                                   "16分音符の刻みが途切れる（どの声部も新しく音を打たない）"))
     order = ["B", "T", "A", "S"]
     for g0, g1 in zip(grid, grid[1:]):
         for i in range(4):

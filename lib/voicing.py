@@ -116,9 +116,10 @@ def _transition(a, b, ra, rb):
     return cost
 
 
-def auto_voice(figures, k, pinned=None, soprano=None, bass=None, tenor=None) -> list[str]:
+def auto_voice(figures, k, pinned=None, soprano=None, bass=None, tenor=None, lh_span=None) -> list[str]:
     """figures: 度数の列。pinned: {index: "B T A S"} 固定するボイシング。
     soprano: 和音ごとのソプラノの音名（"E"、"F#" など。None は自由）。オクターブは自動で決める。
+    lh_span: 左手（バスとテノール）の最大の幅（半音数）。鍵盤で片手が届く配置だけを選ぶ。
     """
     pinned = pinned or {}
     soprano = soprano or [None] * len(figures)
@@ -140,6 +141,8 @@ def auto_voice(figures, k, pinned=None, soprano=None, bass=None, tenor=None) -> 
         else:
             fixed = pitch.Pitch(soprano[i]) if soprano[i] and held[i] else None
             cands = _candidates(rn, pitch.Pitch(bass[i]) if bass[i] else None, fixed)
+            if lh_span is not None:   # 左手で届く配置だけ
+                cands = [c for c in cands if c[0][1] - c[0][0] <= lh_span]
             if tenor[i]:   # テノールを指定の高さに固定（模倣など）
                 tp = pitch.Pitch(tenor[i])
                 cands = [c for c in cands if c[0][1] == tp.midi]

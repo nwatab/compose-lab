@@ -98,6 +98,12 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
             sfig = figs["S"][i] if figs["S"] else None
             literal = sfig is not None and "." in sfig     # 例 "E5.G5.C5.Bb5"：その拍の16分音符を直接書く
             comp = sfig in ("comp", "run") or literal    # アルトをソプラノの線に吸収する部品
+            if fig == "rest":          # その声部をこの拍は鳴らさない（片手で届かないときなど）
+                r = note.Rest(quarterLength=ev.beats)
+                r.style.hideObjectOnPrint = True   # 声部がないところに休符は書かない（バッハの楽譜と同じ）
+                lines[v].append(r)
+                last[v] = None
+                continue
             if v == "A" and comp:      # 複旋律：アルトはソプラノの線に吸収されるので、独立しては鳴らさない
                 r = note.Rest(quarterLength=ev.beats)
                 r.style.hideObjectOnPrint = True   # 楽譜に休符を並べない（1本の線として見せる）
@@ -105,8 +111,9 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
                 last[v] = None
                 continue
             if v == "S" and literal:
-                ps = [pitch.Pitch(t.replace("b", "-") if len(t) > 2 else t) for t in sfig.split(".")]
-                seq = [(q.midi, ev.beats / len(ps)) for q in ps]
+                toks = sfig.split(".")          # "r" は休符
+                seq = [(None if t == "r" else pitch.Pitch(t.replace("b", "-") if len(t) > 2 else t).midi,
+                        ev.beats / len(toks)) for t in toks]
             elif v == "S" and sfig == "run":
                 seq = realize_run(s, nxt[3] if nxt else None, ev.roman(k), k, ev.beats)
             elif v == "S" and comp:
@@ -118,6 +125,10 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
             else:
                 seq = [(p.midi, ev.beats)]
             for idx, (m, ql) in enumerate(seq):
+                if m is None:
+                    lines[v].append(note.Rest(quarterLength=ql))
+                    last[v] = None
+                    continue
                 n = note.Note(m, quarterLength=ql)
                 n.pitch = _respell(n.pitch, p, ev, k)
                 n.stemDirection = "up" if v in "ST" else "down"
