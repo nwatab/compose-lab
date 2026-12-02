@@ -72,6 +72,26 @@ def _respell(p_new, p_ref, ev, k):
     return p_new
 
 
+
+def _literal(fig: str, beats: float) -> list[tuple[int | None, float]]:
+    """拍の音を直接書いた文字列を (midi, 長さ) の列にする。
+
+    "E5.G5.C5.Bb5"         → 拍を等分（4音なら16分）
+    "E3:32.D3:32.C3:16"    → ":32" ":16" ":8" で長さを指定（拍の長さと一致しなければエラー）
+    "r" は休符。
+    """
+    toks = fig.split(".")
+    out = []
+    explicit = any(":" in t for t in toks)
+    for t in toks:
+        name, _, d = t.partition(":")
+        ql = (4.0 / int(d)) if explicit else beats / len(toks)
+        midi = None if name == "r" else pitch.Pitch(name.replace("b", "-") if len(name) > 2 else name).midi
+        out.append((midi, ql))
+    if abs(sum(q for _, q in out) - beats) > 1e-6:
+        raise ValueError(f"{fig}: 長さの合計 {sum(q for _, q in out)} が拍の長さ {beats} と合わない")
+    return out
+
 def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=None,
                figures=None) -> stream.Score:
     """骨格を2段（大譜表）の4声で書く。符尾の向きで声部を区別する。
@@ -111,14 +131,14 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
                 last[v] = None
                 continue
             if v == "S" and literal:
-                toks = sfig.split(".")          # "r" は休符
-                seq = [(None if t == "r" else pitch.Pitch(t.replace("b", "-") if len(t) > 2 else t).midi,
-                        ev.beats / len(toks)) for t in toks]
+                seq = _literal(sfig, ev.beats)
             elif v == "S" and sfig == "run":
                 seq = realize_run(s, nxt[3] if nxt else None, ev.roman(k), k, ev.beats)
             elif v == "S" and comp:
                 seq = realize_comp(a, s, nxt[2] if nxt else None, nxt[3] if nxt else None,
                                    ev.roman(k), k, ev.beats)
+            elif fig and "." in fig:   # ソプラノ以外でも、その拍の音を直接書ける（例 "C4.B3.A3.B3"）
+                seq = _literal(fig, ev.beats)
             elif fig and fig != "hold":
                 k_rn = ev.roman(k)
                 seq = realize_beat(fig, p, nxt[j] if nxt else None, k_rn, k, ev.beats)
@@ -141,8 +161,10 @@ def satb_grand(events: list[ChordEvent], k, ts="4/4", bpm=72, program=0, vel=Non
                             (figures is not None and (fig in (None, "hold")) and len(seq) == 1)
                 prev = last[v]
                 if idx == 0 and hold_here and prev is not None and prev.pitch.midi == m:
-                    prev.tie = m21tie.Tie("start" if prev.tie is None else "continue")
-                    n.tie = m21tie.Tie("stop")
+                    # のばす：前の音を長くする（4分のタイを並べず、小節線をまたぐところだけタイになる）
+                    prev.quarterLength += ql
+                    lines[v].coreElementsChanged()
+                    continue
                 last[v] = n
                 lines[v].append(n)
     for v, p in lines.items():

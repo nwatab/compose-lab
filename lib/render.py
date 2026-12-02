@@ -38,7 +38,30 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
         if mm.style.hideObjectOnPrint:
             mm.activeSite.remove(mm)
     printable.write("musicxml", fp=str(xml))
-    score.write("midi", fp=str(mid))
+    # MIDI 用：声部ごとに1本の線へ平らにしてから、タイでつないだ音を1つの長い音にまとめる。
+    # （小節の中の Voice のままだとタイがまとまらず、タイの先で打ち直して「ダーン、ダーン」と聞こえる）
+    from music21 import stream as m21stream
+    playable = m21stream.Score()
+    for pi, part in enumerate(score.parts):
+        nvoice = max((len(m.voices) for m in part.getElementsByClass(m21stream.Measure)), default=0) or 1
+        for vi in range(nvoice):
+            line = m21stream.Part()
+            for inst in part.recurse().getElementsByClass("Instrument")[:1]:
+                line.insert(0, copy.deepcopy(inst))
+            if pi == 0 and vi == 0:
+                for mm in part.recurse().getElementsByClass(tempo.MetronomeMark):
+                    line.insert(mm.getOffsetInHierarchy(score), copy.deepcopy(mm))
+            for m in part.getElementsByClass(m21stream.Measure):
+                src = m.voices[vi] if m.voices else (m if vi == 0 else None)
+                if src is None or (m.voices and len(m.voices) <= vi):
+                    continue
+                for n in src.notesAndRests:
+                    if n.isRest:
+                        continue
+                    line.insert(float(m.offset + n.offset), copy.deepcopy(n))
+            line.stripTies(inPlace=True, matchByPitch=True)
+            playable.insert(0, line)
+    playable.write("midi", fp=str(mid))
     made = [xml, mid]
 
     ms = _musescore()
@@ -56,7 +79,9 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
         subprocess.run(["fluidsynth", "-ni", "-g", "0.8", "-F", str(wav), "-r", "44100", sf, str(mid)],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if wav.exists():
+            # 先頭に0.5秒の無音を足す：Web の再生プレイヤーは最初の瞬間を取りこぼしやすく、1音目がこもって聞こえるため
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
+                            "-af", "adelay=500:all=1",
                             "-codec:a", "libmp3lame", "-q:a", "3", str(mp3)])
             wav.unlink()
             if mp3.exists():

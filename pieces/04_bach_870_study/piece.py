@@ -57,7 +57,23 @@ FIGURE_VARIANTS = {
         "S": "r.D5.E5.F5 E5.C5.G4.C5 run E5.G5.C5.Bb5 | run D5.C5.B4.A4 comp G4.B3.D4.F4 | hold hold hold hold | hold hold hold hold",
         # 1〜2小節はテノールを鳴らさない：バスとテノール（ミ4など）が10度以上離れ、左手で届かないため。
         # 870 と同じく、左手は保続低音だけ、和音は右手が暗示する（第3音のミは右手が鳴らす）
-        "T": "rest rest rest rest | rest rest rest rest | pass pass pass pass | pass pass pass hold",
+        # 3小節目テノールの1拍目・4拍目は8分でのばさず16分4つ（ドー シ ラ／ドー レ ミ の間延びをやめる）。
+        # 4拍目を ド レ ミ ソ にするとバスのソ2と連続8度（→ファ）になるので、ド レ ミ レ
+        # 4小節目も8分でのばさず16分4つ：1拍目 刺繍音（ファ ソ ファ ミ）、2拍目 下りて戻る（ド シ ラ シ）、3拍目 分散和音で下りてレからドへ（レ シ ソ レ）。
+        # 最後をシにすると、ソプラノのシと導音を重ねてドへ連続8度になるため（レ ミ ファ ミ 案と聴き比べて採用）
+        "T": "rest rest rest rest | rest rest rest rest | C4.B3.A3.B3 pass pass C3.D3.E3.D3 | F3.G3.F3.E3 C3.B2.A2.B2 D3.B2.G2.D3 hold",
+    },
+    # 聴き比べ：3小節目テノール＝1小節目の材料を上下逆さまに（設計A）
+    # mirror1：バスは3小節1拍目で手放し、テノールが一番低い声部として下へ動く（870 の3小節目と同じ）
+    "mirror1": {
+        "S": "r.D5.E5.F5 E5.C5.G4.C5 run E5.G5.C5.Bb5 | run D5.C5.B4.A4 comp G4.B3.D4.F4 | hold hold hold hold | hold hold hold hold",
+        "T": "rest rest rest rest | rest rest rest rest | r.A3.G3.F3 G3.C4.G3.F3 E3:32.D3:32.C3:32.B2:32.C3:16.B2:16 E3.G3.C3.G2 | pass pass pass hold",
+        "B": "hold hold hold hold | hold hold hold hold | hold rest rest hold | hold hold hold hold",
+    },
+    # mirror2：バスのド3は3小節3拍目までのばしたまま。テノールの走句はド3より下へ行かない（幅を縮める）
+    "mirror2": {
+        "S": "r.D5.E5.F5 E5.C5.G4.C5 run E5.G5.C5.Bb5 | run D5.C5.B4.A4 comp G4.B3.D4.F4 | hold hold hold hold | hold hold hold hold",
+        "T": "rest rest rest rest | rest rest rest rest | r.A3.G3.F3 G3.C4.G3.F3 E3:32.D3:32.C3:32.D3:32.E3:16.D3:16 E3.G3.C3.G2 | pass pass pass hold",
     },
 }
 
