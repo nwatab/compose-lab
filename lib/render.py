@@ -25,6 +25,30 @@ def _musescore():
     return mac if os.path.exists(mac) else None
 
 
+def _add_pedal(mid: Path, changes: list[float]) -> None:
+    """MIDI にダンパーペダル（CC64）を書き足す。各位置で一度上げて、すぐ踏み直す（和音が変わるたびの踏み替え）。
+
+    最後の位置では上げるだけ。テンポに関係なく拍（4分音符）単位で指定する。
+    """
+    import mido
+    f = mido.MidiFile(str(mid))
+    tpq = f.ticks_per_beat
+    ev = []
+    for i, q in enumerate(changes):
+        t = int(round(q * tpq))
+        if i > 0:
+            ev.append((max(0, t - 1), 0))                  # 上げる（直前で）
+        if i < len(changes) - 1:
+            ev.append((t + int(tpq * 0.08), 127))          # 少し遅れて踏む（前の響きを切ってから）
+    track = mido.MidiTrack()
+    last = 0
+    for t, v in sorted(ev):
+        track.append(mido.Message("control_change", control=64, value=v, channel=0, time=t - last))
+        last = t
+    f.tracks.append(track)
+    f.save(str(mid))
+
+
 def render(score, out_dir: Path, name: str) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     xml = out_dir / f"{name}.musicxml"
@@ -34,6 +58,11 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
     from music21 import tempo
     from .realize import full_beams
     printable = full_beams(copy.deepcopy(score).makeNotation())
+    # 連桁でまとまった3連符などには括弧を付けない（数字だけ）。慣習どおりで、楽譜が読みやすくなる
+    for n in printable.recurse().notes:
+        for t in n.duration.tuplets:
+            if n.beams and len(n.beams) > 0:
+                t.bracket = False
     for mm in list(printable.recurse().getElementsByClass(tempo.MetronomeMark)):
         if mm.style.hideObjectOnPrint:
             mm.activeSite.remove(mm)
@@ -51,7 +80,12 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
             if pi == 0 and vi == 0:
                 for mm in part.recurse().getElementsByClass(tempo.MetronomeMark):
                     line.insert(mm.getOffsetInHierarchy(score), copy.deepcopy(mm))
-            for m in part.getElementsByClass(m21stream.Measure):
+            measures = list(part.getElementsByClass(m21stream.Measure))
+            if not measures:   # 小節に分ける前の曲（音を直接並べた Part）
+                if vi == 0:
+                    for n in part.flatten().notes:
+                        line.insert(float(n.getOffsetInHierarchy(part)), copy.deepcopy(n))
+            for m in measures:
                 src = m.voices[vi] if m.voices else (m if vi == 0 else None)
                 if src is None or (m.voices and len(m.voices) <= vi):
                     continue
@@ -62,6 +96,9 @@ def render(score, out_dir: Path, name: str) -> list[Path]:
             line.stripTies(inPlace=True, matchByPitch=True)
             playable.insert(0, line)
     playable.write("midi", fp=str(mid))
+    pedal = getattr(score, "pedal_changes", None)   # ペダルを踏み替える位置（4分音符単位）
+    if pedal:
+        _add_pedal(mid, pedal)
     made = [xml, mid]
 
     ms = _musescore()
