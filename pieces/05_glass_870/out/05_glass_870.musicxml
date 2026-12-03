@@ -22,29 +22,29 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Ped08d393a41e4ff20c0540a5f35834a6">
+    <score-part id="Pb12e94e354f4e9e0ed268e887b414bcc">
       <part-name>Piano</part-name>
-      <score-instrument id="Id6a7449391a569f6cc9d14eb315056b5">
+      <score-instrument id="Iea62f6d7fe0a9b7c7d8ff8263732c4cc">
         <instrument-name>None</instrument-name>
       </score-instrument>
-      <midi-instrument id="Id6a7449391a569f6cc9d14eb315056b5">
+      <midi-instrument id="Iea62f6d7fe0a9b7c7d8ff8263732c4cc">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Pefb5cda85783e1770ec382e27d694573">
+    <score-part id="Pdb61a1de361d9fd42de3c7ce337db88a">
       <part-name>Piano</part-name>
-      <score-instrument id="I6bd25e7877e3f0e04fa9e58b487db988">
+      <score-instrument id="I7a8379371cd5f54095d6da4b8ede7cc0">
         <instrument-name>None</instrument-name>
       </score-instrument>
-      <midi-instrument id="I6bd25e7877e3f0e04fa9e58b487db988">
+      <midi-instrument id="I7a8379371cd5f54095d6da4b8ede7cc0">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Ped08d393a41e4ff20c0540a5f35834a6">
+  <part id="Pb12e94e354f4e9e0ed268e887b414bcc">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -4333,7 +4333,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="Pefb5cda85783e1770ec382e27d694573">
+  <part id="Pdb61a1de361d9fd42de3c7ce337db88a">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -4347,6 +4347,11 @@
           <line>4</line>
         </clef>
       </attributes>
+      <direction>
+        <direction-type>
+          <pedal number="1" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="62.22">
         <pitch>
           <step>C</step>
@@ -4834,9 +4839,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="1" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 3 ==========================-->
     <measure implicit="no" number="3">
+      <direction>
+        <direction-type>
+          <pedal number="2" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="72.22">
         <pitch>
           <step>C</step>
@@ -5340,9 +5355,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="2" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 5 ==========================-->
     <measure implicit="no" number="5">
+      <direction>
+        <direction-type>
+          <pedal number="3" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="72.22">
         <pitch>
           <step>F</step>
@@ -5587,9 +5612,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="3" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 6 ==========================-->
     <measure implicit="no" number="6">
+      <direction>
+        <direction-type>
+          <pedal number="4" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="84.44">
         <pitch>
           <step>D</step>
@@ -5834,9 +5869,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="4" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 7 ==========================-->
     <measure implicit="no" number="7">
+      <direction>
+        <direction-type>
+          <pedal number="5" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="84.44">
         <pitch>
           <step>B</step>
@@ -6081,9 +6126,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="5" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 8 ==========================-->
     <measure implicit="no" number="8">
+      <direction>
+        <direction-type>
+          <pedal number="6" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="84.44">
         <pitch>
           <step>G</step>
@@ -6328,9 +6383,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="6" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 9 ==========================-->
     <measure implicit="no" number="9">
+      <direction>
+        <direction-type>
+          <pedal number="1" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="62.22">
         <pitch>
           <step>C</step>
@@ -7061,9 +7126,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="1" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 12 =========================-->
     <measure implicit="no" number="12">
+      <direction>
+        <direction-type>
+          <pedal number="2" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="72.22">
         <pitch>
           <step>C</step>
@@ -7316,9 +7391,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="2" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 13 =========================-->
     <measure implicit="no" number="13">
+      <direction>
+        <direction-type>
+          <pedal number="3" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="84.44">
         <pitch>
           <step>F</step>
@@ -7563,9 +7648,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="3" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 14 =========================-->
     <measure implicit="no" number="14">
+      <direction>
+        <direction-type>
+          <pedal number="4" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="97.78">
         <pitch>
           <step>F</step>
@@ -7810,9 +7905,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="4" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 15 =========================-->
     <measure implicit="no" number="15">
+      <direction>
+        <direction-type>
+          <pedal number="5" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="107.78">
         <pitch>
           <step>F</step>
@@ -8057,9 +8162,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="5" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 16 =========================-->
     <measure implicit="no" number="16">
+      <direction>
+        <direction-type>
+          <pedal number="6" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="72.22">
         <pitch>
           <step>E</step>
@@ -8304,9 +8419,19 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="6" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 17 =========================-->
     <measure implicit="no" number="17">
+      <direction>
+        <direction-type>
+          <pedal number="1" sign="yes" type="start" />
+        </direction-type>
+      </direction>
       <note dynamics="68.89">
         <pitch>
           <step>C</step>
@@ -8516,6 +8641,11 @@
           <tied type="start" />
         </notations>
       </note>
+      <direction>
+        <direction-type>
+          <pedal number="1" sign="yes" type="stop" />
+        </direction-type>
+      </direction>
     </measure>
     <!--========================= Measure 18 =========================-->
     <measure implicit="no" number="18">

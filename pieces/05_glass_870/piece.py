@@ -140,4 +140,13 @@ def realize(events, k):
             prev = ev.figure
             t += ev.beats
         s.pedal_changes = changes + [t, events_beats + 2]   # 最後の和音は踏んだまま、のばした後もしばらく響かせる
+        # 楽譜（MusicXML）にもペダル記号を書く：MuseScore などで開いたときにもペダルが効くように
+        from music21 import expressions as ex
+        bounds = s.pedal_changes[:-1] + [events_beats]
+        lhn = list(lh.notes)
+        for a, b in zip(bounds, bounds[1:]):
+            seg = [n for n in lhn if a <= float(n.getOffsetInHierarchy(lh)) < b]
+            if seg:
+                pm = ex.PedalMark(seg[0], seg[-1])
+                lh.insert(0, pm)
     return s
