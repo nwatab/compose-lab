@@ -30,7 +30,9 @@ def _candidates(rn: roman.RomanNumeral, bass: pitch.Pitch | None = None,
     soprano を渡すと、ソプラノをその高さに固定する（掛留音など、構成音でなくてもよい）。"""
     names = {p.pitchClass: p.name for p in rn.pitches}
     pcs = set(names)
-    root, third = rn.root().pitchClass, rn.third.pitchClass
+    root = rn.root().pitchClass
+    # sus4 などの第3音がない和音は、根音以外の音（4度）を第3音の代わりに必ず含める
+    third = rn.third.pitchClass if rn.third is not None else next((pc for pc in pcs if pc != root), root)
     fifth = rn.fifth.pitchClass if rn.fifth is not None else None
     seventh = rn.seventh.pitchClass if rn.seventh is not None else None
     bass_pc = rn.bass().pitchClass
