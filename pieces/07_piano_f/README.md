@@ -1,6 +1,6 @@
 # 07 ピアノ曲 へ短調（仮題）
 
-右手の「ジャーン、ジャーンジャジャーン」という旋律と、左手のうねる16分音符から始めた曲。A–A′–B–A の三部形式。
+右手の「ジャーン、ジャーンジャジャーン」という旋律と、左手のうねる16分音符から始めた曲。A–A′–B–A の三部形式。構成はショパンのノクターン第13番（作品48-1、静かな主部→コラールの中間部→激しくなる再現）を参考にした（こちらは激しい部分をコラールの前に置き、コラールのあとは静かに戻って終わる）。
 
 | 部分 | 小節 | 調 | テンポ | 中身 |
 |---|---|---|---|---|
@@ -12,5 +12,5 @@
 
 - 決めたことの記録：`PLAN.md`（本人の決定と、Claude が補ったところを分けて書いてある）
 - 最終版：`release/study07.*`（MusicXML・MIDI・PDF・MP3 プレビュー）。Muse Sounds での書き出し（FLAC）はこれから
-- 作り直し：`sketches/` で `python3 full7.py`（`out/sketch07_*.musicxml` と `pieces/07b_chorale_sketch/out/` を読む。先に `a32_v4.py`・`afinal.py`、B は `python build.py pieces/07b_chorale_sketch`）
+- 作り直し：`sketches/` で `python3 full8.py`（`out/sketch07_*.musicxml` と `pieces/07b_chorale_sketch/out/` を読む。先に `a32_v4.py`・`afinal.py`、B は `python build.py pieces/07b_chorale_sketch`）
 - コラール B の lint：`python build.py pieces/07b_chorale_sketch` → ✓ 問題なし
