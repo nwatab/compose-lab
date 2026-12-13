@@ -21,7 +21,10 @@ python build.py pieces/<曲>                 # lint → 書き出し（pieces/<�
 python build.py pieces/<曲> --style bach    # 別のスタイルで lint
 python build.py pieces/<曲> --no-render     # lint だけ
 python analyze_bach.py bach/bwv66.6 --lint  # バッハを骨格の書式で書き出す
+python master.py <MuseScoreのFLAC> <出力.flac>  # 公開前に音量を −14 LUFS に合わせる（SoundCloud 用 MP3 も出す）
 ```
+
+公開する音源は、毎回 `master.py` で音量を合わせてから上げる（本人の方針、Study No. 5 から）。
 
 ## Claude への作業ルール
 
