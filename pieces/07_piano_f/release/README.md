@@ -1,10 +1,11 @@
 # Study No. 5 — Piano in F minor, after Chopin's Nocturne No. 13
 
-- SoundCloud：（アップロード後に記入）
+- SoundCloud：https://soundcloud.com/kurokuro_kurokuro/study-no-5-piano-in-f-minor-after-chopin
 - 音源：`study_no5_muse_sounds.flac`（MuseScore＋Muse Sounds のピアノで書き出し、2:52。書き出し後に全体を +2.5dB：−23.2 → −20.7 LUFS、ピーク −0.8 dBTP。強弱の幅は変えていない）
 - SoundCloud には同じ音源を MP3 160kbps にして上げた（ブラウザ経由のアップロード上限 約3.8MB のため）
 - 楽譜：`study07.musicxml`（タイトル入り、MuseScore 用）／`study07.pdf`／`study07.mid`／`study07.mp3`（FluidSynth のプレビュー）
 - ジャケット：`cover_3000.png`（`make_cover.py` で生成。冒頭8小節を2小節×4段）
+- ジャンル：Classical ／ タグ：piano, chopin, ternary form, harmony study
 
 ## この曲でやったこと
 
