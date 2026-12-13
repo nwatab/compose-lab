@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P3f97188686c0d170e67f7539d8227288">
+    <score-part id="P20b1dfac79ddae3a26c2099b507dd595">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ie7f4b087b703f8ee98a2c273da83cc08">
+      <score-instrument id="Ie7b334ad1b63c9733c35ae4c44396126">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ie7f4b087b703f8ee98a2c273da83cc08">
+      <midi-instrument id="Ie7b334ad1b63c9733c35ae4c44396126">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P04456b5dcd10fec999830aecd147599c">
+    <score-part id="P00ee6d8d602ef57b40cea3b49046cc08">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I3226b375aa097441cd132538eb40192f">
+      <score-instrument id="Ic5d75dfddca78e9649148130b18b7066">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I3226b375aa097441cd132538eb40192f">
+      <midi-instrument id="Ic5d75dfddca78e9649148130b18b7066">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P3f97188686c0d170e67f7539d8227288">
+  <part id="P20b1dfac79ddae3a26c2099b507dd595">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -3440,11 +3440,48 @@
         </pitch>
         <duration>40320</duration>
         <tie type="stop" />
+        <voice>1</voice>
         <type>whole</type>
         <notations>
           <fermata type="inverted" />
           <tied type="stop" />
         </notations>
+      </note>
+      <backup>
+        <duration>40320</duration>
+      </backup>
+      <note dynamics="40.00">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>40320</duration>
+        <voice>2</voice>
+        <type>whole</type>
+        <notations>
+          <fermata type="inverted" />
+        </notations>
+      </note>
+      <note dynamics="40.00">
+        <chord />
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>40320</duration>
+        <voice>2</voice>
+        <type>whole</type>
+      </note>
+      <note dynamics="40.00">
+        <chord />
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>40320</duration>
+        <voice>2</voice>
+        <type>whole</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -3452,7 +3489,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P04456b5dcd10fec999830aecd147599c">
+  <part id="P00ee6d8d602ef57b40cea3b49046cc08">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

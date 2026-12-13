@@ -52,6 +52,17 @@ def build(bpm=96):
     from music21 import tie
     ms[7].notes[0].tie = tie.Tie("start"); ms[8].notes[0].tie = tie.Tie("continue"); ms[9].notes[0].tie = tie.Tie("stop")
     ms[9].notes[0].expressions.append(expressions.Fermata())
+    # 本人（2026-12-13）「終わる時の和音、もう少し高い音があってもいい」→ 最後の小節で、のばしている F4 の上に A♭4・C5・F5 をそっと足す
+    # F4 はタイのまま打ち直さず、上の3音だけを別の声部で打つ
+    held = ms[9].notes[0]; ms[9].remove(held)
+    v1, v2 = stream.Voice(id="1"), stream.Voice(id="2")
+    v1.insert(0, held)
+    c = chord.Chord(["A-4", "C5", "F5"], quarterLength=4)
+    for cn in c.notes: cn.volume.velocity = 30
+    c.volume.velocity = 30
+    c.expressions.append(expressions.Fermata())
+    v2.insert(0, c)
+    ms[9].insert(0, v1); ms[9].insert(0, v2)
     rh.insert(0, dynamics.Diminuendo(ms[6].notes[0], ms[8].notes[-1]))
     for p in (rh, lh):
         p.getElementsByClass(stream.Measure)[-1].rightBarline = bar.Barline("final")
