@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P756e1d46d90c13cb75054b696d5d0689">
+    <score-part id="P9e3f04b53a58a02c040442444e3ea59b">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Id5c8b0c84009decc14641694870bdb87">
+      <score-instrument id="Ia7c11ca157b1617501d6c04c7571e578">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Id5c8b0c84009decc14641694870bdb87">
+      <midi-instrument id="Ia7c11ca157b1617501d6c04c7571e578">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P9bdb178aa62b97b426fb38241bdf0e65">
+    <score-part id="Pa648b39256550ca41d5848686e17bca3">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I50e08f2fc708b42cb047cf15290c870a">
+      <score-instrument id="Ieb4f98703d46430d8f48cc87b2598681">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I50e08f2fc708b42cb047cf15290c870a">
+      <midi-instrument id="Ieb4f98703d46430d8f48cc87b2598681">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P756e1d46d90c13cb75054b696d5d0689">
+  <part id="P9e3f04b53a58a02c040442444e3ea59b">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -282,7 +282,7 @@
     <measure implicit="no" number="9">
       <direction placement="below">
         <direction-type>
-          <wedge number="1" spread="0" type="crescendo" />
+          <wedge number="1" type="crescendo" />
         </direction-type>
       </direction>
       <note dynamics="61.11">
@@ -676,7 +676,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="1" spread="15" type="stop" />
+          <wedge number="1" type="stop" />
         </direction-type>
       </direction>
       <barline location="right">
@@ -970,7 +970,7 @@
     <measure implicit="no" number="21">
       <direction placement="below">
         <direction-type>
-          <wedge number="2" spread="0" type="crescendo" />
+          <wedge number="2" type="crescendo" />
         </direction-type>
       </direction>
       <note dynamics="95.56">
@@ -1246,7 +1246,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="2" spread="15" type="stop" />
+          <wedge number="2" type="stop" />
         </direction-type>
       </direction>
     </measure>
@@ -2446,7 +2446,7 @@
     <measure implicit="no" number="41">
       <direction placement="below">
         <direction-type>
-          <wedge number="3" spread="0" type="crescendo" />
+          <wedge number="3" type="crescendo" />
         </direction-type>
       </direction>
       <note dynamics="75.56">
@@ -2582,7 +2582,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="3" spread="15" type="stop" />
+          <wedge number="3" type="stop" />
         </direction-type>
       </direction>
     </measure>
@@ -3010,7 +3010,7 @@
     <measure implicit="no" number="48">
       <direction placement="below">
         <direction-type>
-          <wedge number="4" spread="15" type="diminuendo" />
+          <wedge number="4" type="diminuendo" />
         </direction-type>
       </direction>
       <note dynamics="108.89">
@@ -3123,7 +3123,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="4" spread="0" type="stop" />
+          <wedge number="4" type="stop" />
         </direction-type>
       </direction>
       <backup>
@@ -3355,7 +3355,7 @@
     <measure implicit="no" number="57">
       <direction placement="below">
         <direction-type>
-          <wedge number="5" spread="15" type="diminuendo" />
+          <wedge number="5" type="diminuendo" />
         </direction-type>
       </direction>
       <note dynamics="61.11">
@@ -3419,7 +3419,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="5" spread="0" type="stop" />
+          <wedge number="5" type="stop" />
         </direction-type>
       </direction>
     </measure>
@@ -3489,7 +3489,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P9bdb178aa62b97b426fb38241bdf0e65">
+  <part id="Pa648b39256550ca41d5848686e17bca3">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -5028,7 +5028,7 @@
     <measure implicit="no" number="9">
       <direction placement="below">
         <direction-type>
-          <wedge number="6" spread="0" type="crescendo" />
+          <wedge number="6" type="crescendo" />
         </direction-type>
       </direction>
       <note dynamics="45.56">
@@ -6548,7 +6548,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="6" spread="15" type="stop" />
+          <wedge number="6" type="stop" />
         </direction-type>
       </direction>
       <barline location="right">
@@ -7345,7 +7345,7 @@
     <measure implicit="no" number="21">
       <direction placement="below">
         <direction-type>
-          <wedge number="1" spread="0" type="crescendo" />
+          <wedge number="1" type="crescendo" />
         </direction-type>
       </direction>
       <note dynamics="72.22">
@@ -8110,7 +8110,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="1" spread="15" type="stop" />
+          <wedge number="1" type="stop" />
         </direction-type>
       </direction>
     </measure>
@@ -10311,7 +10311,7 @@
     <measure implicit="no" number="41">
       <direction placement="below">
         <direction-type>
-          <wedge number="2" spread="0" type="crescendo" />
+          <wedge number="2" type="crescendo" />
         </direction-type>
       </direction>
       <note dynamics="41.11">
@@ -10485,7 +10485,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="2" spread="15" type="stop" />
+          <wedge number="2" type="stop" />
         </direction-type>
       </direction>
     </measure>
@@ -10958,7 +10958,7 @@
       </backup>
       <direction placement="below">
         <direction-type>
-          <wedge number="3" spread="15" type="diminuendo" />
+          <wedge number="3" type="diminuendo" />
         </direction-type>
       </direction>
       <note dynamics="88.89">
@@ -11069,7 +11069,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="3" spread="0" type="stop" />
+          <wedge number="3" type="stop" />
         </direction-type>
       </direction>
     </measure>
@@ -12300,7 +12300,7 @@
     <measure implicit="no" number="57">
       <direction placement="below">
         <direction-type>
-          <wedge number="4" spread="15" type="diminuendo" />
+          <wedge number="4" type="diminuendo" />
         </direction-type>
       </direction>
       <note dynamics="45.56">
@@ -12863,7 +12863,7 @@
       </note>
       <direction placement="below">
         <direction-type>
-          <wedge number="4" spread="0" type="stop" />
+          <wedge number="4" type="stop" />
         </direction-type>
       </direction>
     </measure>

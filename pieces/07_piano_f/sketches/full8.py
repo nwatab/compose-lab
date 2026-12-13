@@ -161,3 +161,11 @@ s.metadata = metadata.Metadata(title="Study No. 5", composer="")
 s.metadata.movementName = "Piano in F minor, after Chopin's Nocturne No. 13"   # 本人「これも習作、3部形式でショパンのノクターン13を参考に。タイトルも楽譜に」
 print(render(s, Path("out"), "sketch07_full8"))
 print("小節数", len(seq))
+
+# ヘアピン（< >）の開きは MuseScore の既定に任せる。music21 が書く spread="15" だと、
+# 2小節にわたる記号がほぼ平らな線に見える（本人「42小節の横棒って何？」）
+import re, subprocess, os
+_xp = Path("out/sketch07_full8.musicxml")
+_xp.write_text(re.sub(r' spread="\d+"', '', _xp.read_text()))
+subprocess.run(["mscore3", "-o", "out/sketch07_full8.pdf", str(_xp)],
+               env=dict(os.environ, QT_QPA_PLATFORM="offscreen"), capture_output=True)
