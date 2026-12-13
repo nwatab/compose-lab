@@ -1,7 +1,7 @@
 # Study No. 5 — Piano in F minor, after Chopin's Nocturne No. 13
 
 - SoundCloud：（アップロード後に記入）
-- 音源：Muse Sounds で書き出した FLAC（受け取り後に追加）
+- 音源：`study_no5_muse_sounds.flac`（MuseScore＋Muse Sounds のピアノで書き出し、2:52）
 - 楽譜：`study07.musicxml`（タイトル入り、MuseScore 用）／`study07.pdf`／`study07.mid`／`study07.mp3`（FluidSynth のプレビュー）
 - ジャケット：`cover_3000.png`（`make_cover.py` で生成。冒頭8小節を2小節×4段）
 
