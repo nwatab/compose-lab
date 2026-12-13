@@ -2,9 +2,9 @@
 <!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
   <work>
-    <work-title>07（仮題）A–A′–（つなぎ）–B–A 通し 第8版</work-title>
+    <work-title>Study No. 5</work-title>
   </work>
-  <movement-title>07（仮題）A–A′–（つなぎ）–B–A 通し 第8版</movement-title>
+  <movement-title>Piano in F minor, after Chopin's Nocturne No. 13</movement-title>
   <identification>
     <creator type="composer" />
     <encoding>
@@ -26,26 +26,26 @@
       <group-symbol>brace</group-symbol>
       <group-barline>yes</group-barline>
     </part-group>
-    <score-part id="P20b1dfac79ddae3a26c2099b507dd595">
+    <score-part id="P756e1d46d90c13cb75054b696d5d0689">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ie7b334ad1b63c9733c35ae4c44396126">
+      <score-instrument id="Id5c8b0c84009decc14641694870bdb87">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ie7b334ad1b63c9733c35ae4c44396126">
+      <midi-instrument id="Id5c8b0c84009decc14641694870bdb87">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P00ee6d8d602ef57b40cea3b49046cc08">
+    <score-part id="P9bdb178aa62b97b426fb38241bdf0e65">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ic5d75dfddca78e9649148130b18b7066">
+      <score-instrument id="I50e08f2fc708b42cb047cf15290c870a">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ic5d75dfddca78e9649148130b18b7066">
+      <midi-instrument id="I50e08f2fc708b42cb047cf15290c870a">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
@@ -53,7 +53,7 @@
     <part-group number="1" type="stop" />
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P20b1dfac79ddae3a26c2099b507dd595">
+  <part id="P756e1d46d90c13cb75054b696d5d0689">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -3489,7 +3489,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P00ee6d8d602ef57b40cea3b49046cc08">
+  <part id="P9bdb178aa62b97b426fb38241bdf0e65">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

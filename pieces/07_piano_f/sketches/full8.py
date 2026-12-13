@@ -157,6 +157,7 @@ for a, b, cls in HAIRPINS:
         if na and nb:
             ms[a - 1].getContextByClass(stream.Part).insert(0, cls(na[0], nb[-1]))
 s = stream.Score(parts); s.insert(0, layout.StaffGroup(parts, symbol="brace"))
-s.metadata = metadata.Metadata(title="07（仮題）A–A′–（つなぎ）–B–A 通し 第8版", composer="")
+s.metadata = metadata.Metadata(title="Study No. 5", composer="")
+s.metadata.movementName = "Piano in F minor, after Chopin's Nocturne No. 13"   # 本人「これも習作、3部形式でショパンのノクターン13を参考に。タイトルも楽譜に」
 print(render(s, Path("out"), "sketch07_full8"))
 print("小節数", len(seq))
