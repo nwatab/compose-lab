@@ -1,7 +1,7 @@
 # Study No. 5 — Piano in F minor, after Chopin's Nocturne No. 13
 
 - SoundCloud：https://soundcloud.com/kurokuro_kurokuro/study-no-5-piano-in-f-minor-after-chopin
-- 音源：`study_no5_muse_sounds.flac`（MuseScore＋Muse Sounds のピアノで書き出し、2:52。書き出し後に全体を +2.5dB：−23.2 → −20.7 LUFS、ピーク −0.8 dBTP。強弱の幅は変えていない）
+- 音源：`study_no5_muse_sounds.flac`（MuseScore＋Muse Sounds のピアノで書き出し、2:52。書き出し後、ゆっくり効くコンプレッサー（−20dB、2.5:1、attack 50ms／release 500ms）＋12dB 持ち上げ＋リミッター（−1.5dB）で、配信の基準に合わせた：−23.2 → −14.1 LUFS、ピーク −1.4 dBTP、強弱の幅 20.6 → 17.5 LU）
 - SoundCloud には同じ音源を MP3 160kbps にして上げた（ブラウザ経由のアップロード上限 約3.8MB のため）
 - 楽譜：`study07.musicxml`（タイトル入り、MuseScore 用）／`study07.pdf`／`study07.mid`／`study07.mp3`（FluidSynth のプレビュー）
 - ジャケット：`cover_3000.png`（`make_cover.py` で生成。冒頭8小節を2小節×4段）
